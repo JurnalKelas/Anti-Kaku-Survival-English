@@ -105,329 +105,651 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-24 md:pb-10">
+<body class="min-h-screen flex flex-col pb-24 md:pb-10" oncontextmenu="return false;">
 
-  <!-- TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 bg-[#0F172A] text-[#F8FAFC] border-b-2 border-[#F59E0B] shadow-md no-print">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
-        <div class="w-9 h-9 rounded-xl bg-[#F59E0B] text-[#0F172A] font-extrabold flex items-center justify-center text-sm shadow">
-          EN
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">Anti-Kaku Survival English</span>
-            <span class="hidden sm:inline-block bg-amber-500/20 border border-amber-400/50 text-[#F59E0B] text-[10px] font-bold px-2 py-0.5 rounded-full">@tipenglish</span>
+  <!-- ==================== LICENSE ACTIVATION GATE (GERBANG LISENSI) ==================== -->
+  <div id="licenseGateOverlay" class="fixed inset-0 z-50 hero-pattern flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border-2 border-[#F59E0B] shadow-2xl space-y-5 fade-in">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div id="gateLogoTrigger" onclick="handleAdminTrigger()" class="w-10 h-10 rounded-xl bg-[#0F172A] text-[#F59E0B] font-extrabold flex items-center justify-center text-sm shadow cursor-pointer select-none" title="TipEnglish Official">
+            EN
           </div>
-          <p class="text-[11px] text-slate-400 leading-none mt-0.5">Visual Mindmap &amp; Interactive Studio • Saiful Hadi, M.Pd.</p>
+          <div>
+            <div class="font-extrabold text-sm text-[#0F172A]">@tipenglish Official App</div>
+            <div class="text-[11px] text-slate-500">Protected Personal License</div>
+          </div>
         </div>
+        <span class="bg-amber-100 text-amber-900 text-[10px] font-extrabold px-2.5 py-1 rounded-full border border-amber-300">
+          🔒 Terkunci
+        </span>
       </div>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1 bg-[#1E293B] p-1 rounded-xl border border-slate-700">
-        <button onclick="switchTab('home')" data-tab="home" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">🏠 Home</button>
-        <button onclick="switchTab('mindmaps')" data-tab="mindmaps" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">🗺️ Mindmaps</button>
-        <button onclick="switchTab('conversations')" data-tab="conversations" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">💬 Conversations</button>
-        <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">✍️ Mini Practice</button>
-        <button onclick="switchTab('tracker')" data-tab="tracker" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">📅 7-Day Tracker</button>
-      </nav>
+      <div>
+        <h2 class="text-xl font-extrabold text-[#0F172A] leading-snug">Aktivasi Akses Aplikasi</h2>
+        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+          Masukkan <strong>Nama Lengkap / Email Pembeli</strong> sesuai pesanan Lynk.id beserta <strong>Kode Aktivasi (Access Code)</strong> yang Anda terima.
+        </p>
+      </div>
 
-      <!-- Action Buttons (Audio Speed + Print/Clean Read) -->
-      <div class="flex items-center gap-2">
-        <button id="speedToggleBtn" onclick="toggleSpeechRate()" title="Kecepatan Suara Audio" class="bg-[#1E293B] hover:bg-slate-700 text-amber-400 border border-slate-600 text-xs font-extrabold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
-          🔊 1.0x
+      <div class="space-y-3">
+        <div>
+          <label for="buyerIdentityInput" class="block text-xs font-extrabold text-[#0F172A] mb-1">Nama Pembeli / Email Lynk.id</label>
+          <input id="buyerIdentityInput" type="text" placeholder="Contoh: Budi Santoso / budi@email.com" class="w-full bg-[#F8FAFC] border-2 border-slate-300 focus:border-[#0F172A] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#0F172A] focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="licenseKeyInput" class="block text-xs font-extrabold text-[#0F172A] mb-1">Kode Aktivasi (Access Code)</label>
+          <input id="licenseKeyInput" type="text" placeholder="TE-XXXX-XXXX" class="w-full bg-[#F8FAFC] border-2 border-slate-300 focus:border-[#0F172A] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#0F172A] focus:outline-none" />
+        </div>
+
+        <div id="licenseErrorMsg" class="hidden bg-rose-50 border border-rose-300 text-rose-700 text-xs font-bold px-3 py-2 rounded-xl"></div>
+
+        <button onclick="activateLicense()" class="w-full bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A] font-extrabold text-sm py-3 rounded-xl shadow-md transition cursor-pointer">
+          🔓 Aktifkan Aplikasi Sekarang
         </button>
-        <button id="cleanReadBtn" onclick="toggleCleanRead()" title="Mode Baca Bersih" class="hidden sm:inline-flex items-center gap-1 bg-[#1E293B] hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
-          📖 Mode Baca
-        </button>
-        <button onclick="printSummary()" title="Cetak / Simpan PDF" class="bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A] text-xs font-extrabold px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1 cursor-pointer">
-          <span>🖨️</span>
-          <span class="hidden sm:inline">Cetak</span>
-        </button>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-600 space-y-1">
+        <div class="font-bold text-[#0F172A]">ℹ️ Informasi Lisensi Pribadi:</div>
+        <p>• Satu kode aktivasi berlaku khusus untuk identitas pembeli dan terikat otomatis pada perangkat ini.</p>
+        <p>• Belum punya kode aktivasi? Dapatkan akses resmi melalui etalase <strong>Lynk.id @tipenglish</strong> atau hubungi DM Instagram <strong>@tipenglish</strong>.</p>
       </div>
     </div>
-  </header>
-
-  <!-- BANNER KELUAR DARI MODE BACA BERSIH -->
-  <div id="cleanReadExitBanner" class="hidden bg-amber-100 border-b border-amber-300 text-slate-900 px-4 py-2 text-center text-xs font-bold no-print">
-    Mode Baca Bersih Aktif — <button onclick="toggleCleanRead()" class="underline text-amber-800 ml-1 cursor-pointer">Kembali ke Tampilan Normal</button>
   </div>
 
-  <!-- MAIN CONTENT AREA -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-5 pb-8">
-
-    <!-- ==================== TAB 0: DASHBOARD / HOME ==================== -->
-    <section id="tab-home" class="tab-section fade-in space-y-6">
-      <!-- Hero Card -->
-      <div class="hero-pattern text-white rounded-3xl p-6 sm:p-8 border-2 border-[#F59E0B] shadow-xl relative overflow-hidden">
-        <div class="max-w-3xl relative z-10">
-          <div class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400 text-[#F59E0B] text-xs font-extrabold px-3 py-1 rounded-full mb-3">
-            <span>★</span> 10-MINUTE DAILY FLUENCY SYSTEM
-          </div>
-          <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight mb-3">
-            The <span class="text-[#F59E0B]">Anti-Kaku</span> Survival English &amp; Visual Mindmap App
-          </h1>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
-            Berhenti menerjemahkan kata per kata di dalam kepala. Pahami gambaran besar <em>grammar</em> lewat <strong>Peta Visual Interaktif</strong>, dengarkan pelafalan natural, dan latih percakapan situasi nyata hanya dalam <strong>10 menit sehari</strong>.
-          </p>
-          <div class="flex flex-wrap gap-3 no-clean-read">
-            <button onclick="switchTab('mindmaps')" class="bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A] font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition cursor-pointer">
-              🗺️ Mulai dari Visual Mindmaps
-            </button>
-            <button onclick="switchTab('conversations')" class="bg-[#1E293B] hover:bg-slate-700 text-white border border-slate-500 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition cursor-pointer">
-              💬 Latihan Daily Conversations
-            </button>
-          </div>
+  <!-- ==================== ADMIN KEY GENERATOR MODAL (KHUSUS OWNER) ==================== -->
+  <div id="adminKeyModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-[#0F172A] shadow-2xl space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <span class="bg-[#0F172A] text-[#F59E0B] text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">Creator Admin Tool</span>
+          <h3 class="text-base font-extrabold text-[#0F172A] mt-1">Generator Kode Lisensi Pembeli</h3>
         </div>
+        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold cursor-pointer">✕</button>
       </div>
 
-      <!-- Interactive Overall Progress Tracker -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div id="adminAuthStep" class="space-y-3">
+        <p class="text-xs text-slate-600">Masukkan <strong>PIN Creator</strong> untuk membuat kode aktivasi baru bagi pembeli dari Lynk.id:</p>
+        <input id="adminPinInput" type="password" placeholder="Masukkan PIN Creator..." class="w-full bg-[#F8FAFC] border-2 border-slate-300 focus:border-[#0F172A] rounded-xl px-3.5 py-2 text-xs font-bold" />
+        <button onclick="verifyAdminPin()" class="w-full bg-[#0F172A] text-[#F59E0B] font-extrabold text-xs py-2.5 rounded-xl cursor-pointer">Buka Generator</button>
+      </div>
+
+      <div id="adminGeneratorStep" class="hidden space-y-3">
+        <div>
+          <label class="block text-xs font-extrabold text-[#0F172A] mb-1">Nama / Email Pembeli Baru</label>
+          <input id="adminTargetBuyer" type="text" oninput="previewGeneratedKey()" placeholder="Ketik nama atau email pembeli..." class="w-full bg-[#F8FAFC] border-2 border-slate-300 focus:border-[#0F172A] rounded-xl px-3.5 py-2 text-xs font-semibold" />
+        </div>
+
+        <div class="bg-amber-50 border-2 border-[#F59E0B] rounded-xl p-3.5 text-center">
+          <div class="text-[10px] font-bold text-amber-900 uppercase">Kode Aktivasi Unik Pembeli</div>
+          <div id="generatedKeyDisplay" class="text-lg font-extrabold tracking-widest text-[#0F172A] my-1 select-all">TE-0000-0000</div>
+          <button onclick="copyBuyerCredentials()" class="mt-1 bg-[#0F172A] hover:bg-slate-800 text-[#F59E0B] text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+            📋 Salin Pesan Aktivasi untuk Pembeli
+          </button>
+        </div>
+
+        <p class="text-[11px] text-slate-500">
+          Catatan: PIN Creator default adalah <code class="bg-slate-100 px-1 py-0.5 rounded font-bold text-slate-800">TIPENGLISH2026</code>. Anda dapat menggantinya di variabel <code class="bg-slate-100 px-1 rounded">CREATOR_ADMIN_PIN</code> pada kode.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PROTECTED APPLICATION WRAPPER ==================== -->
+  <div id="protectedAppWrapper" class="hidden min-h-screen flex flex-col">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-[#0F172A] text-[#F8FAFC] border-b-2 border-[#F59E0B] shadow-md no-print">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="handleHeaderLogoClick()">
+          <div class="w-9 h-9 rounded-xl bg-[#F59E0B] text-[#0F172A] font-extrabold flex items-center justify-center text-sm shadow select-none">
+            EN
+          </div>
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A]">📊 Progres Belajar Keseluruhanmu</h2>
-            <p class="text-xs text-slate-500">Tersimpan otomatis di perangkat ini (Browser LocalStorage)</p>
-          </div>
-          <div class="text-right">
-            <span id="overallPercentText" class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">0%</span>
-            <span class="text-xs text-slate-500 block">Selesai</span>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">Anti-Kaku Survival English</span>
+              <span class="hidden sm:inline-block bg-amber-500/20 border border-amber-400/50 text-[#F59E0B] text-[10px] font-bold px-2 py-0.5 rounded-full">@tipenglish</span>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-none mt-0.5">
+              Licensed to: <strong id="headerLicenseOwner" class="text-amber-300">-</strong>
+            </p>
           </div>
         </div>
 
-        <!-- Progress Bar -->
-        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200 mb-4">
-          <div id="overallProgressBar" class="h-full bg-gradient-to-r from-[#0F172A] via-amber-500 to-[#F59E0B] transition-all duration-500" style="width: 0%"></div>
-        </div>
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 bg-[#1E293B] p-1 rounded-xl border border-slate-700">
+          <button onclick="switchTab('home')" data-tab="home" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">🏠 Home</button>
+          <button onclick="switchTab('mindmaps')" data-tab="mindmaps" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">🗺️ Mindmaps</button>
+          <button onclick="switchTab('conversations')" data-tab="conversations" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">💬 Conversations</button>
+          <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">✍️ Mini Practice</button>
+          <button onclick="switchTab('tracker')" data-tab="tracker" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">📅 30-Day Tracker</button>
+        </nav>
 
-        <!-- 4 Status Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3">
-            <div class="text-slate-500 font-semibold">Visual Mindmaps</div>
-            <div id="statMindmaps" class="text-base font-extrabold text-[#0F172A] mt-0.5">0 / 4 Topik</div>
-          </div>
-          <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3">
-            <div class="text-slate-500 font-semibold">Daily Conversations</div>
-            <div id="statConversations" class="text-base font-extrabold text-[#0F172A] mt-0.5">0 / 4 Skenario</div>
-          </div>
-          <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3">
-            <div class="text-slate-500 font-semibold">Skor Mini Practice</div>
-            <div id="statQuiz" class="text-base font-extrabold text-[#0F172A] mt-0.5">Belum Dikerjakan</div>
-          </div>
-          <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3">
-            <div class="text-slate-500 font-semibold">7-Day Speaking Habit</div>
-            <div id="statTracker" class="text-base font-extrabold text-[#0F172A] mt-0.5">0 / 7 Hari</div>
-          </div>
+        <!-- Action Buttons (Audio Speed + Print/Clean Read) -->
+        <div class="flex items-center gap-2">
+          <select id="voiceAccentSelect" onchange="changeVoiceAccent(this.value)" title="Pilih Aksen / Karakter Suara" class="bg-[#1E293B] hover:bg-slate-700 text-slate-100 border border-slate-600 text-xs font-bold px-2 py-1.5 rounded-lg transition cursor-pointer focus:outline-none focus:border-[#F59E0B]">
+            <option value="en-US">🇺🇸 US Natural</option>
+            <option value="en-GB">🇬🇧 UK Natural</option>
+          </select>
+          <button id="speedToggleBtn" onclick="toggleSpeechRate()" title="Kecepatan Suara Audio" class="bg-[#1E293B] hover:bg-slate-700 text-amber-400 border border-slate-600 text-xs font-extrabold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+            🔊 1.0x
+          </button>
+          <button id="cleanReadBtn" onclick="toggleCleanRead()" title="Mode Baca Bersih" class="hidden sm:inline-flex items-center gap-1 bg-[#1E293B] hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+            📖 Mode Baca
+          </button>
+          <button onclick="printSummary()" title="Cetak / Simpan PDF" class="bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A] text-xs font-extrabold px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1 cursor-pointer">
+            <span>🖨️</span>
+            <span class="hidden sm:inline">Cetak</span>
+          </button>
         </div>
       </div>
+    </header>
 
-      <!-- Aturan Main 10 Menit Sehari -->
+    <!-- BANNER KELUAR DARI MODE BACA BERSIH -->
+    <div id="cleanReadExitBanner" class="hidden bg-amber-100 border-b border-amber-300 text-slate-900 px-4 py-2 text-center text-xs font-bold no-print">
+      Mode Baca Bersih Aktif — <button onclick="toggleCleanRead()" class="underline text-amber-800 ml-1 cursor-pointer">Kembali ke Tampilan Normal</button>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-5 pb-8">
+
+      <!-- ==================== TAB 0: DASHBOARD / HOME ==================== -->
+      <section id="tab-home" class="tab-section fade-in space-y-6">
+        <!-- Hero Card -->
+        <div class="hero-pattern text-white rounded-3xl p-6 sm:p-8 border-2 border-[#F59E0B] shadow-xl relative overflow-hidden">
+          <div class="max-w-3xl relative z-10">
+            <div class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400 text-[#F59E0B] text-xs font-extrabold px-3 py-1 rounded-full mb-3">
+              <span>★</span> 10-MINUTE DAILY FLUENCY SYSTEM
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight mb-3">
+              The <span class="text-[#F59E0B]">Anti-Kaku</span> Survival English &amp; Visual Mindmap App
+            </h1>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+              Berhenti menerjemahkan kata per kata di dalam kepala. Pahami gambaran besar <em>grammar</em> lewat <strong>Peta Visual Interaktif</strong>, dengarkan pelafalan natural, dan latih percakapan situasi nyata hanya dalam <strong>10 menit sehari</strong>.
+            </p>
+            <div class="flex flex-wrap gap-3 no-clean-read">
+              <button onclick="switchTab('mindmaps')" class="bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A] font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition cursor-pointer">
+                🗺️ Mulai dari Visual Mindmaps
+              </button>
+              <button onclick="switchTab('conversations')" class="bg-[#1E293B] hover:bg-slate-700 text-white border border-slate-500 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition cursor-pointer">
+                💬 Latihan Daily Conversations
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Overall Progress Tracker -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A]">📊 Progres Belajar Keseluruhanmu</h2>
+              <p class="text-xs text-slate-500">Tersimpan otomatis di perangkat ini (Browser LocalStorage)</p>
+            </div>
+            <div class="text-right">
+              <span id="overallPercentText" class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">0%</span>
+              <span class="text-xs text-slate-500 block">Selesai</span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200 mb-4">
+            <div id="overallProgressBar" class="h-full bg-gradient-to-r from-[#0F172A] via-amber-500 to-[#F59E0B] transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <!-- 4 Status Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3">
+              <div class="text-slate-500 font-semibold">Visual Mindmaps</div>
+              <div id="statMindmaps" class="text-base font-extrabold text-[#0F172A] mt-0.5">0 / 4 Topik</div>
+            </div>
+            <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3">
+              <div class="text-slate-500 font-semibold">Daily Conversations</div>
+              <div id="statConversations" class="text-base font-extrabold text-[#0F172A] mt-0.5">0 / 4 Skenario</div>
+            </div>
+            <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3">
+              <div class="text-slate-500 font-semibold">Skor Mini Practice</div>
+              <div id="statQuiz" class="text-base font-extrabold text-[#0F172A] mt-0.5">Belum Dikerjakan</div>
+            </div>
+            <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3">
+              <div class="text-slate-500 font-semibold">30-Day Speaking Habit</div>
+              <div id="statTracker" class="text-base font-extrabold text-[#0F172A] mt-0.5">0 / 30 Hari</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aturan Main 10 Menit Sehari -->
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] mb-3">⚡ Aturan Main 10 Menit / Hari</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 hover:border-[#F59E0B] transition shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-[#0F172A] text-[#F59E0B] font-extrabold text-xs px-2.5 py-1 rounded-lg">LANGKAH 01</span>
+                <span class="bg-amber-100 text-amber-900 font-bold text-xs px-2.5 py-0.5 rounded-full">2 Menit</span>
+              </div>
+              <h3 class="font-extrabold text-base text-[#0F172A] mb-1">Scan the Visual Map</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Buka peta konsep <em>grammar</em>, klik cabang-cabangnya untuk melihat pola utama dan contoh nyata. Jangan dihafal mati.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 hover:border-[#F59E0B] transition shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-[#0F172A] text-[#F59E0B] font-extrabold text-xs px-2.5 py-1 rounded-lg">LANGKAH 02</span>
+                <span class="bg-amber-100 text-amber-900 font-bold text-xs px-2.5 py-0.5 rounded-full">4 Menit</span>
+              </div>
+              <h3 class="font-extrabold text-base text-[#0F172A] mb-1">Listen &amp; Shadow Aloud</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Putar tombol audio di tiap kalimat atau dialog, dengarkan intonasinya, lalu tirukan dengan suara lantang.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 hover:border-[#F59E0B] transition shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-[#0F172A] text-[#F59E0B] font-extrabold text-xs px-2.5 py-1 rounded-lg">LANGKAH 03</span>
+                <span class="bg-amber-100 text-amber-900 font-bold text-xs px-2.5 py-0.5 rounded-full">4 Menit</span>
+              </div>
+              <h3 class="font-extrabold text-base text-[#0F172A] mb-1">Roleplay &amp; Natural Upgrade</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Aktifkan <strong>Mode Roleplay</strong> untuk menyembunyikan baris dialogmu, lalu praktikkan frasa <em>Natural Upgrade</em> sesuai situasimu.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Navigation Grid -->
+        <div class="no-clean-read">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] mb-3">🧭 Navigasi Cepat Modul</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button onclick="switchTab('mindmaps')" class="text-left bg-[#0F172A] hover:bg-[#1E293B] text-white p-4 rounded-2xl border border-slate-700 transition cursor-pointer group">
+              <div class="text-2xl mb-2">🗺️</div>
+              <div class="font-extrabold text-sm group-hover:text-[#F59E0B] transition">Visual Grammar Mindmaps</div>
+              <p class="text-xs text-slate-400 mt-1">Passive Voice, 16 Tenses, Modal Verbs, &amp; Conditionals.</p>
+            </button>
+
+            <button onclick="switchTab('conversations')" class="text-left bg-[#0F172A] hover:bg-[#1E293B] text-white p-4 rounded-2xl border border-slate-700 transition cursor-pointer group">
+              <div class="text-2xl mb-2">💬</div>
+              <div class="font-extrabold text-sm group-hover:text-[#F59E0B] transition">Real-Life Conversations</div>
+              <p class="text-xs text-slate-400 mt-1">Airport, Hotel, Café, &amp; Small Talk + Audio &amp; Roleplay.</p>
+            </button>
+
+            <button onclick="switchTab('quiz')" class="text-left bg-[#0F172A] hover:bg-[#1E293B] text-white p-4 rounded-2xl border border-slate-700 transition cursor-pointer group">
+              <div class="text-2xl mb-2">✍️</div>
+              <div class="font-extrabold text-sm group-hover:text-[#F59E0B] transition">Mini Practice (15 Soal)</div>
+              <p class="text-xs text-slate-400 mt-1">Uji insting bahasa Inggris naturalmu dengan koreksi otomatis.</p>
+            </button>
+
+            <button onclick="switchTab('tracker')" class="text-left bg-[#0F172A] hover:bg-[#1E293B] text-white p-4 rounded-2xl border border-slate-700 transition cursor-pointer group">
+              <div class="text-2xl mb-2">📅</div>
+              <div class="font-extrabold text-sm group-hover:text-[#F59E0B] transition">30-Day Speaking Tracker</div>
+              <p class="text-xs text-slate-400 mt-1">Checklist misi harian 4 minggu + jurnal refleksi &amp; self-reward.</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 1: VISUAL GRAMMAR MINDMAPS ==================== -->
+      <section id="tab-mindmaps" class="tab-section hidden fade-in space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="bg-amber-100 text-amber-900 font-extrabold text-[11px] px-2.5 py-0.5 rounded-full uppercase">Modul 01 • Peta Konsep Interaktif</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-1">Visual Grammar Mindmaps</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Klik cabang peta konsep untuk membuka/menutup detail, lalu tekan tombol <strong>🔊 Dengar</strong> untuk melatih pelafalan.</p>
+          </div>
+
+          <div class="flex items-center gap-2 no-clean-read">
+            <button onclick="expandAllBranches(true)" class="bg-white hover:bg-slate-100 text-[#0F172A] border border-slate-300 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+              + Buka Semua Cabang
+            </button>
+            <button onclick="expandAllBranches(false)" class="bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+              − Tutup Semua
+            </button>
+          </div>
+        </div>
+
+        <!-- Selector 4 Topik Mindmap -->
+        <div id="mindmapTopicSelector" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 no-clean-read"></div>
+
+        <!-- Container Mindmap Aktif -->
+        <div id="mindmapCanvas" class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-slate-200 shadow-sm"></div>
+      </section>
+
+      <!-- ==================== TAB 2: REAL-LIFE DAILY CONVERSATIONS ==================== -->
+      <section id="tab-conversations" class="tab-section hidden fade-in space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="bg-amber-100 text-amber-900 font-extrabold text-[11px] px-2.5 py-0.5 rounded-full uppercase">Modul 02 • Percakapan Kontekstual</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-1">Real-Life Daily Conversations</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Pahami alur 5 tahap, dengarkan dialog penuh, lalu uji dirimu dengan <strong>Mode Roleplay</strong>.</p>
+          </div>
+
+          <!-- Global Conversation Controls -->
+          <div class="flex flex-wrap items-center gap-2 no-clean-read">
+            <button id="toggleTransBtn" onclick="toggleTranslations()" class="bg-white hover:bg-slate-100 text-[#0F172A] border border-slate-300 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+              🇮🇩 Terjemahan: ON
+            </button>
+            <button id="toggleRoleplayBtn" onclick="toggleRoleplay()" class="bg-[#0F172A] hover:bg-[#1E293B] text-white border border-slate-700 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+              🎭 Mode Roleplay: OFF
+            </button>
+          </div>
+        </div>
+
+        <!-- Selector 4 Skenario -->
+        <div id="conversationSelector" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 no-clean-read"></div>
+
+        <!-- Container Skenario Aktif -->
+        <div id="conversationCanvas" class="space-y-5"></div>
+      </section>
+
+      <!-- ==================== TAB 3: MINI PRACTICE QUIZ (15 SOAL) ==================== -->
+      <section id="tab-quiz" class="tab-section hidden fade-in space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="bg-amber-100 text-amber-900 font-extrabold text-[11px] px-2.5 py-0.5 rounded-full uppercase">Modul 03 • Evaluasi Cepat</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-1">Mini Practice (15 Soal)</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Pilih respons paling natural dan lengkapi frasa kunci di bawah ini.</p>
+          </div>
+          <div class="flex items-center gap-2 no-clean-read">
+            <span id="quizAnsweredCount" class="text-xs font-extrabold text-slate-600 bg-white border border-slate-300 px-3 py-2 rounded-xl">Terjawab: 0 / 15 soal</span>
+            <button onclick="submitQuiz()" class="bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A] text-xs font-extrabold px-4 py-2 rounded-xl shadow transition cursor-pointer">
+              ✅ Periksa Jawaban
+            </button>
+          </div>
+        </div>
+
+        <!-- Banner Hasil Skor -->
+        <div id="quizScoreBanner" class="hidden bg-[#0F172A] text-white rounded-2xl p-5 border-2 border-[#F59E0B] shadow-md"></div>
+
+        <!-- Daftar 15 Soal -->
+        <div id="quizContainer" class="space-y-4"></div>
+
+        <div class="flex justify-end gap-2 pt-2 no-clean-read">
+          <button onclick="resetQuiz()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
+            🔄 Reset Jawaban
+          </button>
+          <button onclick="submitQuiz()" class="bg-[#0F172A] hover:bg-slate-800 text-[#F59E0B] text-xs font-extrabold px-5 py-2.5 rounded-xl shadow transition cursor-pointer">
+            ✅ Submit &amp; Lihat Skor
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: 30-DAY SPEAKING HABIT TRACKER ==================== -->
+      <section id="tab-tracker" class="tab-section hidden fade-in space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="bg-amber-100 text-amber-900 font-extrabold text-[11px] px-2.5 py-0.5 rounded-full uppercase">Modul 04 • 4-Week Habit Builder</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-1">30-Day Speaking Habit Tracker</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Bangun konsistensi 10 menit setiap hari selama 4 minggu progresif. Centang hari yang selesai dan tulis refleksimu.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="bg-[#0F172A] text-white px-4 py-2.5 rounded-xl border-2 border-[#F59E0B] text-right">
+              <div class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">Total Progres 30 Hari</div>
+              <div id="trackerBadgeCount" class="text-base font-extrabold">0 / 30 Hari Selesai</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kotak Komitmen Tanggal & Self-Reward -->
+        <div class="bg-amber-50 border-2 border-[#F59E0B] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-[#0F172A]">
+              🎯 Kotak Komitmen &amp; Self-Reward (Target 30 Hari)
+            </div>
+            <span class="text-[11px] font-bold text-amber-900 bg-amber-200/70 px-2.5 py-0.5 rounded-full">10 Menit / Hari</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label for="trackerStartDate" class="block text-[11px] font-bold text-slate-700 mb-1">📅 Tanggal Mulai (Day 1)</label>
+              <input id="trackerStartDate" type="date" onchange="saveTrackerMeta('startDate', this.value)" class="w-full bg-white border border-amber-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#0F172A]" />
+            </div>
+            <div>
+              <label for="trackerEndDate" class="block text-[11px] font-bold text-slate-700 mb-1">🏁 Target Selesai (Day 30)</label>
+              <input id="trackerEndDate" type="date" onchange="saveTrackerMeta('endDate', this.value)" class="w-full bg-white border border-amber-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#0F172A]" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="trackerRewardInput" class="block text-[11px] font-bold text-slate-700 mb-1">🏆 Self-Reward Setelah Tuntas 30 Hari</label>
+              <input id="trackerRewardInput" type="text" oninput="saveTrackerMeta('reward', this.value)" placeholder="Contoh: Beli es kopi favorit / nonton film tanpa subtitle..." class="w-full bg-white border border-amber-300 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-[#0F172A]" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Progres 4 Minggu & Filter Navigasi -->
+        <div id="trackerWeekSummary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 no-clean-read"></div>
+
+        <!-- Filter Bar Tampilan Minggu -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-2xl border border-slate-200 shadow-xs no-print">
+          <div class="flex flex-wrap items-center gap-1.5" id="trackerWeekFilterBtns"></div>
+          <button onclick="resetTrackerProgress()" class="text-xs font-bold text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-xl border border-rose-200 transition cursor-pointer">
+            🔄 Reset Tracker
+          </button>
+        </div>
+
+        <!-- Daftar Kartu Harian (Grouped by Week) -->
+        <div id="trackerList" class="space-y-6"></div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER DENGAN WATERMARK LISENSI PEMBELI -->
+    <footer class="max-w-6xl w-full mx-auto px-4 py-4 text-center text-xs text-slate-500 border-t border-slate-200 space-y-1">
       <div>
-        <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] mb-3">⚡ Aturan Main 10 Menit / Hari</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 hover:border-[#F59E0B] transition shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <span class="bg-[#0F172A] text-[#F59E0B] font-extrabold text-xs px-2.5 py-1 rounded-lg">LANGKAH 01</span>
-              <span class="bg-amber-100 text-amber-900 font-bold text-xs px-2.5 py-0.5 rounded-full">2 Menit</span>
-            </div>
-            <h3 class="font-extrabold text-base text-[#0F172A] mb-1">Scan the Visual Map</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">Buka peta konsep <em>grammar</em>, klik cabang-cabangnya untuk melihat pola utama dan contoh nyata. Jangan dihafal mati.</p>
-          </div>
-
-          <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 hover:border-[#F59E0B] transition shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <span class="bg-[#0F172A] text-[#F59E0B] font-extrabold text-xs px-2.5 py-1 rounded-lg">LANGKAH 02</span>
-              <span class="bg-amber-100 text-amber-900 font-bold text-xs px-2.5 py-0.5 rounded-full">4 Menit</span>
-            </div>
-            <h3 class="font-extrabold text-base text-[#0F172A] mb-1">Listen &amp; Shadow Aloud</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">Putar tombol audio di tiap kalimat atau dialog, dengarkan intonasinya, lalu tirukan dengan suara lantang.</p>
-          </div>
-
-          <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 hover:border-[#F59E0B] transition shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <span class="bg-[#0F172A] text-[#F59E0B] font-extrabold text-xs px-2.5 py-1 rounded-lg">LANGKAH 03</span>
-              <span class="bg-amber-100 text-amber-900 font-bold text-xs px-2.5 py-0.5 rounded-full">4 Menit</span>
-            </div>
-            <h3 class="font-extrabold text-base text-[#0F172A] mb-1">Roleplay &amp; Natural Upgrade</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">Aktifkan <strong>Mode Roleplay</strong> untuk menyembunyikan baris dialogmu, lalu praktikkan frasa <em>Natural Upgrade</em> sesuai situasimu.</p>
-          </div>
-        </div>
+        <strong>The Anti-Kaku Survival English &amp; Visual Mindmap App</strong> • Compiled by <strong>Saiful Hadi, M.Pd.</strong> • <span class="font-bold text-[#0F172A]">@tipenglish</span>
       </div>
-
-      <!-- Quick Navigation Grid -->
-      <div class="no-clean-read">
-        <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] mb-3">🧭 Navigasi Cepat Modul</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <button onclick="switchTab('mindmaps')" class="text-left bg-[#0F172A] hover:bg-[#1E293B] text-white p-4 rounded-2xl border border-slate-700 transition cursor-pointer group">
-            <div class="text-2xl mb-2">🗺️</div>
-            <div class="font-extrabold text-sm group-hover:text-[#F59E0B] transition">Visual Grammar Mindmaps</div>
-            <p class="text-xs text-slate-400 mt-1">Passive Voice, 16 Tenses, Modal Verbs, &amp; Conditionals.</p>
-          </button>
-
-          <button onclick="switchTab('conversations')" class="text-left bg-[#0F172A] hover:bg-[#1E293B] text-white p-4 rounded-2xl border border-slate-700 transition cursor-pointer group">
-            <div class="text-2xl mb-2">💬</div>
-            <div class="font-extrabold text-sm group-hover:text-[#F59E0B] transition">Real-Life Conversations</div>
-            <p class="text-xs text-slate-400 mt-1">Airport, Hotel, Café, &amp; Small Talk + Audio &amp; Roleplay.</p>
-          </button>
-
-          <button onclick="switchTab('quiz')" class="text-left bg-[#0F172A] hover:bg-[#1E293B] text-white p-4 rounded-2xl border border-slate-700 transition cursor-pointer group">
-            <div class="text-2xl mb-2">✍️</div>
-            <div class="font-extrabold text-sm group-hover:text-[#F59E0B] transition">Mini Practice (15 Soal)</div>
-            <p class="text-xs text-slate-400 mt-1">Uji insting bahasa Inggris naturalmu dengan koreksi otomatis.</p>
-          </button>
-
-          <button onclick="switchTab('tracker')" class="text-left bg-[#0F172A] hover:bg-[#1E293B] text-white p-4 rounded-2xl border border-slate-700 transition cursor-pointer group">
-            <div class="text-2xl mb-2">📅</div>
-            <div class="font-extrabold text-sm group-hover:text-[#F59E0B] transition">7-Day Speaking Tracker</div>
-            <p class="text-xs text-slate-400 mt-1">Checklist misi harian 7 hari + jurnal refleksi singkat.</p>
-          </button>
-        </div>
+      <div class="text-[11px] text-slate-400">
+        Personal License Registered to: <strong id="footerLicenseWatermark" class="text-slate-600">-</strong> • Dilarang menyebarluaskan atau memperjualbelikan ulang tanpa izin.
       </div>
-    </section>
+    </footer>
 
-    <!-- ==================== TAB 1: VISUAL GRAMMAR MINDMAPS ==================== -->
-    <section id="tab-mindmaps" class="tab-section hidden fade-in space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span class="bg-amber-100 text-amber-900 font-extrabold text-[11px] px-2.5 py-0.5 rounded-full uppercase">Modul 01 • Peta Konsep Interaktif</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-1">Visual Grammar Mindmaps</h2>
-          <p class="text-xs sm:text-sm text-slate-600">Klik cabang peta konsep untuk membuka/menutup detail, lalu tekan tombol <strong>🔊 Dengar</strong> untuk melatih pelafalan.</p>
-        </div>
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0F172A] text-slate-300 border-t-2 border-[#F59E0B] px-1 py-1.5 flex justify-around items-center shadow-2xl no-print">
+      <button onclick="switchTab('home')" data-tab="home" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[10px] font-bold transition">
+        <span class="text-base leading-none mb-0.5">🏠</span>
+        <span>Home</span>
+      </button>
+      <button onclick="switchTab('mindmaps')" data-tab="mindmaps" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[10px] font-bold transition">
+        <span class="text-base leading-none mb-0.5">🗺️</span>
+        <span>Mindmaps</span>
+      </button>
+      <button onclick="switchTab('conversations')" data-tab="conversations" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[10px] font-bold transition">
+        <span class="text-base leading-none mb-0.5">💬</span>
+        <span>Dialogs</span>
+      </button>
+      <button onclick="switchTab('quiz')" data-tab="quiz" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[10px] font-bold transition">
+        <span class="text-base leading-none mb-0.5">✍️</span>
+        <span>Quiz</span>
+      </button>
+      <button onclick="switchTab('tracker')" data-tab="tracker" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[10px] font-bold transition">
+        <span class="text-base leading-none mb-0.5">📅</span>
+        <span>30-Day</span>
+      </button>
+    </nav>
 
-        <div class="flex items-center gap-2 no-clean-read">
-          <button onclick="expandAllBranches(true)" class="bg-white hover:bg-slate-100 text-[#0F172A] border border-slate-300 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
-            + Buka Semua Cabang
-          </button>
-          <button onclick="expandAllBranches(false)" class="bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
-            − Tutup Semua
-          </button>
-        </div>
-      </div>
-
-      <!-- Selector 4 Topik Mindmap -->
-      <div id="mindmapTopicSelector" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 no-clean-read"></div>
-
-      <!-- Container Mindmap Aktif -->
-      <div id="mindmapCanvas" class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-slate-200 shadow-sm"></div>
-    </section>
-
-    <!-- ==================== TAB 2: REAL-LIFE DAILY CONVERSATIONS ==================== -->
-    <section id="tab-conversations" class="tab-section hidden fade-in space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span class="bg-amber-100 text-amber-900 font-extrabold text-[11px] px-2.5 py-0.5 rounded-full uppercase">Modul 02 • Percakapan Kontekstual</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-1">Real-Life Daily Conversations</h2>
-          <p class="text-xs sm:text-sm text-slate-600">Pahami alur 5 tahap, dengarkan dialog penuh, lalu uji dirimu dengan <strong>Mode Roleplay</strong>.</p>
-        </div>
-
-        <!-- Global Conversation Controls -->
-        <div class="flex flex-wrap items-center gap-2 no-clean-read">
-          <button id="toggleTransBtn" onclick="toggleTranslations()" class="bg-white hover:bg-slate-100 text-[#0F172A] border border-slate-300 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
-            🇮🇩 Terjemahan: ON
-          </button>
-          <button id="toggleRoleplayBtn" onclick="toggleRoleplay()" class="bg-[#0F172A] hover:bg-[#1E293B] text-white border border-slate-700 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
-            🎭 Mode Roleplay: OFF
-          </button>
-        </div>
-      </div>
-
-      <!-- Selector 4 Skenario -->
-      <div id="conversationSelector" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 no-clean-read"></div>
-
-      <!-- Container Skenario Aktif -->
-      <div id="conversationCanvas" class="space-y-5"></div>
-    </section>
-
-    <!-- ==================== TAB 3: MINI PRACTICE QUIZ ==================== -->
-    <section id="tab-quiz" class="tab-section hidden fade-in space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span class="bg-amber-100 text-amber-900 font-extrabold text-[11px] px-2.5 py-0.5 rounded-full uppercase">Modul 03 • Evaluasi Mandiri</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-1">Mini Practice Quiz (15 Soal)</h2>
-          <p class="text-xs sm:text-sm text-slate-600">10 soal pilihan respons paling natural + 5 soal melengkapi frasa kunci.</p>
-        </div>
-        <button onclick="resetQuiz()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer no-clean-read">
-          🔄 Ulangi Kuis
-        </button>
-      </div>
-
-      <!-- Score Summary Banner (Muncul saat sudah submit / ada jawaban) -->
-      <div id="quizScoreBanner" class="hidden bg-[#0F172A] text-white rounded-2xl p-5 border-2 border-[#F59E0B] shadow-md"></div>
-
-      <!-- Daftar 15 Soal -->
-      <div id="quizContainer" class="space-y-4"></div>
-
-      <!-- Submit Button -->
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm no-clean-read">
-        <span id="quizAnsweredCount" class="text-xs font-bold text-slate-600">Terjawab: 0 / 15 soal</span>
-        <button onclick="submitQuiz()" class="bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A] font-extrabold text-sm px-6 py-3 rounded-xl shadow transition cursor-pointer">
-          ✅ Periksa Semua Jawaban &amp; Lihat Skor
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: 7-DAY SPEAKING HABIT TRACKER ==================== -->
-    <section id="tab-tracker" class="tab-section hidden fade-in space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span class="bg-amber-100 text-amber-900 font-extrabold text-[11px] px-2.5 py-0.5 rounded-full uppercase">Modul 04 • Habit Builder</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-1">7-Day Speaking Habit Tracker</h2>
-          <p class="text-xs sm:text-sm text-slate-600">Bangun konsistensi 10 menit setiap hari. Centang hari yang selesai dan tulis catatan refleksimu.</p>
-        </div>
-        <div class="bg-[#0F172A] text-white px-4 py-2.5 rounded-xl border border-[#F59E0B] text-right">
-          <div class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">Progres 7 Hari</div>
-          <div id="trackerBadgeCount" class="text-base font-extrabold">0 / 7 Hari Selesai</div>
-        </div>
-      </div>
-
-      <!-- Target Reward Input -->
-      <div class="bg-amber-50 border-2 border-[#F59E0B] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="text-xs sm:text-sm font-extrabold text-[#0F172A]">
-          🏆 Self-Reward setelah menyelesaikan Day 7:
-        </div>
-        <input id="trackerRewardInput" type="text" oninput="saveTrackerReward(this.value)" placeholder="Contoh: Beli es kopi favorit / nonton film tanpa subtitle..." class="flex-1 max-w-md bg-white border border-amber-300 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-[#0F172A]" />
-      </div>
-
-      <!-- 7 Cards -->
-      <div id="trackerList" class="space-y-3"></div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="max-w-6xl w-full mx-auto px-4 py-4 text-center text-xs text-slate-500 border-t border-slate-200">
-    <strong>The Anti-Kaku Survival English &amp; Visual Mindmap App</strong> • Compiled by <strong>Saiful Hadi, M.Pd.</strong> • <span class="font-bold text-[#0F172A]">@tipenglish</span>
-  </footer>
-
-  <!-- MOBILE BOTTOM NAVIGATION BAR -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0F172A] text-slate-300 border-t-2 border-[#F59E0B] px-1 py-1.5 flex justify-around items-center shadow-2xl no-print">
-    <button onclick="switchTab('home')" data-tab="home" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[10px] font-bold transition">
-      <span class="text-base leading-none mb-0.5">🏠</span>
-      <span>Home</span>
-    </button>
-    <button onclick="switchTab('mindmaps')" data-tab="mindmaps" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[10px] font-bold transition">
-      <span class="text-base leading-none mb-0.5">🗺️</span>
-      <span>Mindmaps</span>
-    </button>
-    <button onclick="switchTab('conversations')" data-tab="conversations" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[10px] font-bold transition">
-      <span class="text-base leading-none mb-0.5">💬</span>
-      <span>Dialogs</span>
-    </button>
-    <button onclick="switchTab('quiz')" data-tab="quiz" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[10px] font-bold transition">
-      <span class="text-base leading-none mb-0.5">✍️</span>
-      <span>Quiz</span>
-    </button>
-    <button onclick="switchTab('tracker')" data-tab="tracker" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[10px] font-bold transition">
-      <span class="text-base leading-none mb-0.5">📅</span>
-      <span>Tracker</span>
-    </button>
-  </nav>
+  </div>
 
   <!-- TOAST NOTIFICATION (Pengganti alert()) -->
   <div id="toastBox" class="fixed bottom-20 md:bottom-6 right-4 z-50 hidden bg-[#0F172A] text-white border-l-4 border-[#F59E0B] px-4 py-3 rounded-xl shadow-xl text-xs font-semibold max-w-xs fade-in"></div>
 
   <script>
     /* ============================================================================
-       1. DATA MATERI LENGKAP (MINDMAPS, CONVERSATIONS, QUIZ, 7-DAY TRACKER)
+       0. SISTEM LISENSI, DEVICE LOCK & ADMIN KEY GENERATOR (@tipenglish)
+       ============================================================================ */
+
+    const LICENSE_STORAGE_KEY = 'tipenglish_survival_license_v1';
+    const LICENSE_SALT = 'TIPENGLISH::ANTIKAKU::SAIFULHADI::2026';
+    const CREATOR_ADMIN_PIN = 'TIPENGLISH2026'; // Ubah PIN admin Anda di sini jika diperlukan
+
+    /**
+     * Menghasilkan tanda tangan perangkat sederhana (Device Fingerprint)
+     * agar lisensi terikat pada browser/perangkat pembeli.
+     */
+    function getDeviceSignature() {
+      const raw = [
+        navigator.userAgent || '',
+        navigator.language || '',
+        screen.width + 'x' + screen.height,
+        Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+      ].join('|');
+      let hash = 2166136261;
+      for (let i = 0; i < raw.length; i++) {
+        hash ^= raw.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return (hash >>> 0).toString(16).toUpperCase();
+    }
+
+    /**
+     * Menghasilkan kode aktivasi deterministik unik berdasarkan Nama/Email Pembeli
+     * Format: TE-XXXX-XXXX
+     */
+    function computeLicenseKeyForBuyer(buyerIdentity) {
+      const normalized = buyerIdentity.trim().toLowerCase().replace(/\s+/g, '');
+      const payload = `${LICENSE_SALT}::${normalized}`;
+      let h1 = 0x811c9dc5;
+      let h2 = 0x1b873593;
+      for (let i = 0; i < payload.length; i++) {
+        const ch = payload.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= (ch + i * 17);
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      const part1 = (h1 >>> 0).toString(36).toUpperCase().padStart(4, '0').slice(0, 4);
+      const part2 = (h2 >>> 0).toString(36).toUpperCase().padStart(4, '0').slice(0, 4);
+      return `TE-${part1}-${part2}`;
+    }
+
+    function checkStoredLicense() {
+      try {
+        const raw = localStorage.getItem(LICENSE_STORAGE_KEY);
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        if (!data || !data.buyer || !data.key) return null;
+
+        const expectedKey = computeLicenseKeyForBuyer(data.buyer);
+        const currentDevice = getDeviceSignature();
+
+        if (data.key === expectedKey && data.device === currentDevice) {
+          return data;
+        }
+        return null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function unlockApplicationUI(licenseData) {
+      document.getElementById('licenseGateOverlay').classList.add('hidden');
+      document.getElementById('protectedAppWrapper').classList.remove('hidden');
+      document.getElementById('headerLicenseOwner').textContent = licenseData.buyer;
+      document.getElementById('footerLicenseWatermark').textContent = `${licenseData.buyer} (${licenseData.key})`;
+    }
+
+    function activateLicense() {
+      const buyerInput = document.getElementById('buyerIdentityInput').value.trim();
+      const keyInput = document.getElementById('licenseKeyInput').value.trim().toUpperCase();
+      const errorBox = document.getElementById('licenseErrorMsg');
+
+      if (buyerInput.length < 3) {
+        errorBox.textContent = '⚠️ Masukkan Nama Pembeli atau Email minimal 3 karakter.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      const expectedKey = computeLicenseKeyForBuyer(buyerInput);
+      if (keyInput !== expectedKey) {
+        errorBox.textContent = '❌ Kode Aktivasi tidak cocok dengan Nama/Email Pembeli. Periksa kembali penulisan huruf besar/kecil nama Anda.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      const licenseRecord = {
+        buyer: buyerInput,
+        key: keyInput,
+        device: getDeviceSignature(),
+        activatedAt: new Date().toISOString()
+      };
+
+      try {
+        localStorage.setItem(LICENSE_STORAGE_KEY, JSON.stringify(licenseRecord));
+      } catch (e) {
+        console.warn('Storage warning:', e);
+      }
+
+      unlockApplicationUI(licenseRecord);
+      showToast(`Lisensi aktif! Selamat belajar, ${buyerInput} 🎉`);
+    }
+
+    /* Secret Admin Trigger: Klik 5x pada ikon logo "EN" untuk membuka Generator Kode */
+    let adminClickCount = 0;
+    let adminClickTimer = null;
+
+    function handleAdminTrigger() {
+      adminClickCount++;
+      clearTimeout(adminClickTimer);
+      adminClickTimer = setTimeout(() => { adminClickCount = 0; }, 1500);
+      if (adminClickCount >= 5) {
+        adminClickCount = 0;
+        document.getElementById('adminKeyModal').classList.remove('hidden');
+        document.getElementById('adminAuthStep').classList.remove('hidden');
+        document.getElementById('adminGeneratorStep').classList.add('hidden');
+        document.getElementById('adminPinInput').value = '';
+      }
+    }
+
+    function handleHeaderLogoClick() {
+      handleAdminTrigger();
+      switchTab('home');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminKeyModal').classList.add('hidden');
+    }
+
+    function verifyAdminPin() {
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin === CREATOR_ADMIN_PIN) {
+        document.getElementById('adminAuthStep').classList.add('hidden');
+        document.getElementById('adminGeneratorStep').classList.remove('hidden');
+        document.getElementById('adminTargetBuyer').value = '';
+        document.getElementById('generatedKeyDisplay').textContent = 'TE-0000-0000';
+      } else {
+        showToast('PIN Creator salah!');
+      }
+    }
+
+    function previewGeneratedKey() {
+      const target = document.getElementById('adminTargetBuyer').value.trim();
+      if (target.length < 3) {
+        document.getElementById('generatedKeyDisplay').textContent = 'TE-0000-0000';
+        return;
+      }
+      document.getElementById('generatedKeyDisplay').textContent = computeLicenseKeyForBuyer(target);
+    }
+
+    function copyBuyerCredentials() {
+      const buyer = document.getElementById('adminTargetBuyer').value.trim();
+      const key = document.getElementById('generatedKeyDisplay').textContent;
+      if (buyer.length < 3) {
+        showToast('Isi nama/email pembeli terlebih dahulu.');
+        return;
+      }
+      const msg = `Terima kasih telah membeli *The Anti-Kaku Survival English & Visual Mindmap App (@tipenglish)*!\n\nBerikut detail aktivasi lisensi pribadi Anda:\n• Nama/Email Terdaftar: ${buyer}\n• Kode Aktivasi: ${key}\n\nMasukkan persis sesuai data di atas saat pertama kali membuka aplikasi. Selamat berlatih!`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(msg).then(() => {
+          showToast('Teks aktivasi berhasil disalin! Siap kirim ke pembeli.');
+        });
+      }
+    }
+
+    /* Proteksi Shortcut View Source / DevTools dasar */
+    document.addEventListener('keydown', function (e) {
+      if (
+        (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S')) ||
+        (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j')) ||
+        e.key === 'F12'
+      ) {
+        e.preventDefault();
+      }
+    });
+
+    /* ============================================================================
+       1. DATA MATERI LENGKAP (MINDMAPS, CONVERSATIONS, QUIZ, 30-DAY TRACKER)
        ============================================================================ */
 
     const MINDMAPS_DATA = [
@@ -539,25 +861,45 @@
                 label: 'Present Simple (V1 / V1+s)',
                 desc: 'Fakta umum & rutinitas sehari-hari.',
                 en: 'I drink coffee every morning.',
-                id: 'Saya minum kopi setiap pagi.'
+                id: 'Saya minum kopi setiap pagi.',
+                forms: {
+                  pos: 'I drink coffee every morning.',
+                  neg: "I don't drink coffee every morning.",
+                  int: 'Do you drink coffee every morning?'
+                }
               },
               {
                 label: 'Past Simple (V2)',
                 desc: 'Selesai di masa lalu dengan waktu yang jelas.',
                 en: 'I drank coffee an hour ago.',
-                id: 'Saya minum kopi satu jam yang lalu.'
+                id: 'Saya minum kopi satu jam yang lalu.',
+                forms: {
+                  pos: 'I drank coffee an hour ago.',
+                  neg: "I didn't drink coffee an hour ago.",
+                  int: 'Did you drink coffee an hour ago?'
+                }
               },
               {
                 label: 'Future Simple (will + V1)',
                 desc: 'Keputusan spontan saat bicara atau prediksi.',
                 en: 'I will have an iced latte, please.',
-                id: 'Saya pesan satu iced latte.'
+                id: 'Saya pesan satu iced latte.',
+                forms: {
+                  pos: 'I will have an iced latte, please.',
+                  neg: "I won't have an iced latte today.",
+                  int: 'Will you have an iced latte?'
+                }
               },
               {
                 label: 'Past Future (would + V1)',
                 desc: 'Rencana di masa lalu atau pengandaian.',
                 en: 'I thought you would call me.',
-                id: 'Saya kira kamu akan menelepon saya.'
+                id: 'Saya kira kamu akan menelepon saya.',
+                forms: {
+                  pos: 'I thought you would call me.',
+                  neg: "I thought you wouldn't call me.",
+                  int: 'Did you think she would call?'
+                }
               }
             ]
           },
@@ -571,19 +913,45 @@
                 label: 'Present Continuous (am/is/are + V-ing)',
                 desc: 'Sedang terjadi tepat saat ini.',
                 en: 'She is checking in at the counter.',
-                id: 'Dia sedang melakukan check-in di konter.'
+                id: 'Dia sedang melakukan check-in di konter.',
+                forms: {
+                  pos: 'She is checking in at the counter.',
+                  neg: "She isn't checking in at the counter.",
+                  int: 'Is she checking in at the counter?'
+                }
               },
               {
                 label: 'Past Continuous (was/were + V-ing)',
                 desc: 'Sedang berlangsung saat aksi lain memotong di masa lalu.',
-                en: 'I was waiting at the gate when they announced the delay.',
-                id: 'Saya sedang menunggu di gerbang ketika mereka mengumumkan penundaan.'
+                en: 'I was waiting at the gate when they called.',
+                id: 'Saya sedang menunggu di gerbang ketika mereka memanggil.',
+                forms: {
+                  pos: 'I was waiting at the gate when they called.',
+                  neg: "I wasn't waiting at the gate when they called.",
+                  int: 'Were you waiting at the gate when they called?'
+                }
               },
               {
                 label: 'Future Continuous (will be + V-ing)',
                 desc: 'Akan sedang berlangsung di titik waktu tertentu nanti.',
                 en: 'This time tomorrow, I will be flying to Tokyo.',
-                id: 'Jam segini besok, saya akan sedang terbang ke Tokyo.'
+                id: 'Jam segini besok, saya akan sedang terbang ke Tokyo.',
+                forms: {
+                  pos: 'This time tomorrow, I will be flying to Tokyo.',
+                  neg: "This time tomorrow, I won't be flying to Tokyo.",
+                  int: 'Will you be flying to Tokyo this time tomorrow?'
+                }
+              },
+              {
+                label: 'Past Future Continuous (would be + V-ing)',
+                desc: 'Akan sedang terjadi dalam situasi pengandaian.',
+                en: 'I would be resting now if I had finished early.',
+                id: 'Saya akan sedang beristirahat sekarang jika selesai lebih awal.',
+                forms: {
+                  pos: 'I would be resting now if I had finished early.',
+                  neg: "I wouldn't be resting now if I still had work.",
+                  int: 'Would you be resting now if you were at home?'
+                }
               }
             ]
           },
@@ -597,19 +965,45 @@
                 label: 'Present Perfect (have/has + V3)',
                 desc: 'Sudah rampung tanpa waktu spesifik, atau baru saja terjadi.',
                 en: 'I have booked the hotel room.',
-                id: 'Saya sudah memesan kamar hotelnya.'
+                id: 'Saya sudah memesan kamar hotelnya.',
+                forms: {
+                  pos: 'I have booked the hotel room.',
+                  neg: "I haven't booked the hotel room yet.",
+                  int: 'Have you booked the hotel room?'
+                }
               },
               {
                 label: 'Past Perfect (had + V3)',
                 desc: 'Sudah selesai sebelum kejadian lain di masa lalu.',
                 en: 'The plane had taken off before I arrived.',
-                id: 'Pesawatnya sudah lepas landas sebelum saya tiba.'
+                id: 'Pesawatnya sudah lepas landas sebelum saya tiba.',
+                forms: {
+                  pos: 'The plane had taken off before I arrived.',
+                  neg: "The plane hadn't taken off when I arrived.",
+                  int: 'Had the plane taken off before you arrived?'
+                }
               },
               {
                 label: 'Future Perfect (will have + V3)',
                 desc: 'Akan sudah rampung sebelum batas waktu tertentu nanti.',
                 en: 'By 8 PM, we will have arrived at the hotel.',
-                id: 'Menjelang jam 8 malam, kita akan sudah tiba di hotel.'
+                id: 'Menjelang jam 8 malam, kita akan sudah tiba di hotel.',
+                forms: {
+                  pos: 'By 8 PM, we will have arrived at the hotel.',
+                  neg: "By 8 PM, we won't have arrived at the hotel.",
+                  int: 'Will we have arrived at the hotel by 8 PM?'
+                }
+              },
+              {
+                label: 'Past Future Perfect (would have + V3)',
+                desc: 'Pengandaian yang sudah selesai di masa lalu (penyesalan).',
+                en: 'I would have helped you if I had known.',
+                id: 'Saya pasti sudah membantumu seandainya saya tahu.',
+                forms: {
+                  pos: 'I would have helped you if I had known.',
+                  neg: "I wouldn't have missed the flight if I had left early.",
+                  int: 'Would you have helped me if you had known?'
+                }
               }
             ]
           },
@@ -623,13 +1017,45 @@
                 label: 'Present Perfect Continuous (have/has been + V-ing)',
                 desc: 'Dimulai di masa lalu dan masih berlanjut hingga detik ini.',
                 en: 'I have been waiting for 40 minutes.',
-                id: 'Saya sudah menunggu selama 40 menit (dan masih menunggu).'
+                id: 'Saya sudah menunggu selama 40 menit (dan masih menunggu).',
+                forms: {
+                  pos: 'I have been waiting for 40 minutes.',
+                  neg: "I haven't been waiting very long.",
+                  int: 'How long have you been waiting?'
+                }
               },
               {
                 label: 'Past Perfect Continuous (had been + V-ing)',
                 desc: 'Durasi aktivitas sebelum kejadian lain di masa lalu.',
                 en: 'We had been walking for hours before it started to rain.',
-                id: 'Kami sudah berjalan berjam-jam sebelum hujan mulai turun.'
+                id: 'Kami sudah berjalan berjam-jam sebelum hujan mulai turun.',
+                forms: {
+                  pos: 'We had been walking for hours before it rained.',
+                  neg: "We hadn't been walking long when it started to rain.",
+                  int: 'Had you been walking long before it rained?'
+                }
+              },
+              {
+                label: 'Future Perfect Continuous (will have been + V-ing)',
+                desc: 'Durasi aktivitas yang sudah berjalan pada titik waktu nanti.',
+                en: 'Next month, I will have been teaching for 5 years.',
+                id: 'Bulan depan, saya akan sudah mengajar selama 5 tahun.',
+                forms: {
+                  pos: 'Next month, I will have been teaching for 5 years.',
+                  neg: "Next month, I won't have been living here a full year.",
+                  int: 'Will you have been teaching for 5 years next month?'
+                }
+              },
+              {
+                label: 'Past Future Perfect Continuous (would have been + V-ing)',
+                desc: 'Durasi aktivitas dalam pengandaian masa lalu.',
+                en: 'She would have been living here for a decade if she had stayed.',
+                id: 'Dia akan sudah tinggal di sini selama satu dekade jika bertahan.',
+                forms: {
+                  pos: 'She would have been living here for a decade.',
+                  neg: "She wouldn't have been working there if she had moved.",
+                  int: 'Would she have been living here for a decade?'
+                }
               }
             ]
           }
@@ -849,6 +1275,12 @@
             role: 'other',
             en: "Let me check... Yes, you're in seat 14A. Here is your boarding pass. Boarding starts at 10:15 at Gate 4.",
             id: 'Biar saya cek... Ya, Anda di kursi 14A. Ini boarding pass Anda. Boarding mulai pukul 10.15 di Gerbang 4.'
+          },
+          {
+            speaker: 'You',
+            role: 'you',
+            en: 'Awesome, thank you so much! Have a great day.',
+            id: 'Mantap, terima kasih banyak! Semoga hari Anda menyenangkan.'
           }
         ],
         upgrades: [
@@ -918,6 +1350,12 @@
             role: 'you',
             en: 'That would be amazing, thank you so much! What time is breakfast served?',
             id: 'Itu sangat membantu, terima kasih banyak! Sarapan disajikan jam berapa ya?'
+          },
+          {
+            speaker: 'Receptionist',
+            role: 'other',
+            en: "Breakfast is served from 6:30 to 10 AM at the main restaurant on the second floor. Here is your key card—enjoy your stay!",
+            id: 'Sarapan disajikan pukul 06.30 sampai 10 pagi di restoran utama lantai dua. Ini kartu kunci Anda—selamat beristirahat!'
           }
         ],
         upgrades: [
@@ -987,6 +1425,12 @@
             role: 'you',
             en: "Sounds great, I'll take one of those, and I'll have it for here, please.",
             id: 'Kedengarannya enak, saya ambil satu croissant-nya, dan makan di tempat saja.'
+          },
+          {
+            speaker: 'Barista',
+            role: 'other',
+            en: "Alright, that'll be $8.50. You can tap your card right here, and we'll bring your order to your table shortly!",
+            id: 'Baik, totalnya $8.50. Silakan tempelkan kartu Anda di sini, dan pesanan akan segera kami antar ke meja Anda!'
           }
         ],
         upgrades: [
@@ -1056,6 +1500,12 @@
             role: 'other',
             en: "Nice to meet you too! Let's stay in touch—are you on Instagram or LinkedIn?",
             id: 'Senang berkenalan juga! Mari tetap terhubung—apakah Anda aktif di Instagram atau LinkedIn?'
+          },
+          {
+            speaker: 'You',
+            role: 'you',
+            en: "Sure! You can find me at @tipenglish on Instagram. It was great chatting with you!",
+            id: 'Tentu! Anda bisa menemukan saya di @tipenglish di Instagram. Senang sekali mengobrol dengan Anda!'
           }
         ],
         upgrades: [
@@ -1109,185 +1559,328 @@
       {
         id: 3,
         type: 'mc',
-        category: 'Hotel Check-in',
-        question: 'Anda sudah memesan kamar atas nama Anda. Kalimat pembuka terbaik di resepsionis adalah...',
+        category: 'Hotel Booking',
+        question: 'Kalimat pembuka terbaik saat tiba di meja resepsionis hotel setelah memesan kamar online adalah...',
         options: [
-          'I want my room now.',
-          'I have a reservation under my name.',
+          'I want my room key now.',
+          'I have a reservation under the name Saiful Hadi.',
           'Did you keep my room?'
         ],
         answer: 1,
-        explanation: '"I have a reservation under [Name]" adalah frasa standar internasional saat check-in.'
+        explanation: '"I have a reservation under the name..." adalah ungkapan standar internasional saat check-in.'
       },
       {
         id: 4,
         type: 'mc',
-        category: 'Modal Verbs (Politeness)',
-        question: 'Cara paling sopan untuk meminta bantuan staf menaruh tas ke bagasi atas pesawat adalah...',
+        category: 'Modal Verbs',
+        question: 'Cara paling sopan meminta bantuan staf pesawat memasukkan tas ke bagasi kabin adalah...',
         options: [
-          'You must put my bag up there.',
+          'Put my bag up there.',
           'Could you help me put this in the overhead bin?',
-          'Put my bag now.'
+          'You must put my bag.'
         ],
         answer: 1,
-        explanation: 'Menggunakan "Could you..." terdengar sopan tanpa terkesan memerintah.'
+        explanation: 'Menggunakan "Could you..." terdengar sopan dan natural tanpa terkesan memerintah.'
       },
       {
         id: 5,
         type: 'mc',
         category: 'Café & Restaurant',
-        question: 'Anda ingin memesan kopi untuk dibawa pulang (takeaway). Ungkapan paling natural adalah...',
+        question: 'Barista bertanya: "Is this for here or to go?" Kamu ingin membawanya pulang, maka jawab...',
         options: [
           'I want bring home.',
           "I'll have it to go, please.",
           'Pack my coffee.'
         ],
         answer: 1,
-        explanation: '"For here or to go?" adalah istilah umum untuk makan di tempat atau dibungkus.'
+        explanation: '"To go" adalah istilah natural untuk pesanan dibungkus/dibawa pulang.'
       },
       {
         id: 6,
         type: 'mc',
         category: '16 Tenses',
-        question: '"Saya sudah menunggu di gate selama 30 menit (dan sampai sekarang masih menunggu)."',
+        question: 'Kalimat yang tepat untuk "Saya sudah menunggu di gate selama 30 menit (dan masih menunggu)" adalah...',
         options: [
           'I waited at the gate for 30 minutes.',
           'I have been waiting at the gate for 30 minutes.',
           'I am wait for 30 minutes.'
         ],
         answer: 1,
-        explanation: 'Present Perfect Continuous (have been + V-ing) dipakai untuk durasi yang masih berlangsung.'
+        explanation: 'Present Perfect Continuous (have/has been + V-ing) dipakai untuk durasi yang masih berlangsung.'
       },
       {
         id: 7,
         type: 'mc',
-        category: 'Conditional Type 1',
-        question: 'Lengkapi kalimat kemungkinan nyata berikut: "If we leave now, we ____ the traffic jam."',
+        category: 'Conditional Sentences',
+        question: 'Lengkapi Conditional Tipe 1: "If we leave now, we ____ the traffic jam."',
         options: [
           'will avoid',
           'would avoided',
           'avoided'
         ],
         answer: 0,
-        explanation: 'Conditional Tipe 1 memakai pola: If + Present Simple, will + Verb 1.'
+        explanation: 'Conditional Tipe 1 (kemungkinan nyata di masa depan) berpola: If + Present Simple, will + V1.'
       },
       {
         id: 8,
         type: 'mc',
-        category: 'Restaurant Payment',
-        question: 'Anda dan teman ingin membayar makanan masing-masing secara terpisah. Anda berkata...',
+        category: 'Café & Restaurant',
+        question: 'Ungkapan paling natural untuk meminta tagihan dibayar terpisah/patungan adalah...',
         options: [
           'Cut the bill.',
           'Could we split the bill, please?',
-          'One person one bill.'
+          'Separate money please.'
         ],
         answer: 1,
-        explanation: '"Split the bill" adalah frasa baku untuk meminta tagihan terpisah / patungan.'
+        explanation: '"Split the bill" adalah frasa baku yang digunakan penutur asli untuk membayar terpisah.'
       },
       {
         id: 9,
         type: 'mc',
-        category: 'Small Talk (F.O.R.M.)',
-        question: 'Cara menanyakan kesibukan lawan bicara tanpa terdengar seperti interogasi ("What is your job?"):',
+        category: 'Small Talk',
+        question: 'Cara menanyakan pekerjaan atau kesibukan lawan bicara agar tidak terdengar seperti interogasi adalah...',
         options: [
           'How much is your salary?',
           'What keeps you busy these days?',
           'Tell me your company.'
         ],
         answer: 1,
-        explanation: '"What keeps you busy these days?" membuka ruang obrolan yang hangat dan luwes.'
+        explanation: '"What keeps you busy these days?" terasa lebih hangat, luwes, dan ramah.'
       },
       {
         id: 10,
         type: 'mc',
-        category: 'Modal Verbs (Obligation)',
-        question: '"Kamu tidak wajib mencetak tiketnya; cukup tunjukkan di HP."',
+        category: 'Modal Verbs',
+        question: 'Terjemahan tepat untuk "Kamu tidak wajib mencetak tiketnya; versi digital sudah cukup" adalah...',
         options: [
           'You must not print the ticket.',
           "You don't have to print the ticket.",
           "You shouldn't print the ticket."
         ],
         answer: 1,
-        explanation: '"Don\'t have to" berarti tidak wajib, sedangkan "must not" berarti dilarang.'
+        explanation: '"Don\'t have to" berarti tidak wajib, sedangkan "must not" berarti dilarang keras.'
       },
       // 5 Fill in the Blanks
       {
         id: 11,
         type: 'fill',
-        category: 'Airport Vocabulary',
-        question: 'Lengkapi frasa meminta kursi dekat jendela: "Could I get a ________ seat, if possible?"',
+        category: 'Airport Check-in',
+        question: '"Could I get a ________ seat, if possible? I love looking at the clouds." (kursi dekat jendela)',
         acceptedAnswers: ['window'],
-        explanation: 'Kursi dekat jendela disebut "window seat" (sedangkan kursi lorong disebut "aisle seat").'
+        explanation: 'Kursi pesawat di dekat jendela disebut "window seat" (sedangkan lorong disebut "aisle seat").'
       },
       {
         id: 12,
         type: 'fill',
-        category: 'Hotel Request',
-        question: 'Lengkapi frasa meminta waktu keluar kamar lebih lambat: "Is there any chance we could get a ________ check-out until 2 PM?"',
+        category: 'Hotel Booking',
+        question: '"Is there any chance we could get a ________ check-out until 2 PM?" (check-out lebih lambat)',
         acceptedAnswers: ['late'],
-        explanation: '"Late check-out" adalah istilah standar perpanjangan waktu check-out di hotel.'
+        explanation: 'Permintaan keluar kamar lebih lambat dari jadwal standar disebut "late check-out".'
       },
       {
         id: 13,
         type: 'fill',
-        category: 'Café Customization',
-        question: 'Lengkapi frasa meminta minuman tidak terlalu manis: "Can I get an iced latte, and could you make it ________ sweet?"',
+        category: 'Café Ordering',
+        question: '"Can I get an iced latte, and could you make it ________ sweet?" (tidak terlalu manis)',
         acceptedAnswers: ['less'],
-        explanation: '"Less sweet" adalah cara paling natural untuk meminta takaran gula dikurangi.'
+        explanation: 'Gunakan "less sweet" (bukan "not many sugar") untuk meminta minuman tidak terlalu manis.'
       },
       {
         id: 14,
         type: 'fill',
         category: 'Conditional Type 3',
-        question: 'Ubah kata kerja "know" ke bentuk Conditional Tipe 3: "If I ________ (know) the flight was delayed, I would have stayed home longer."',
+        question: '"If I ________ (know) the flight was delayed, I would have stayed at home longer."',
         acceptedAnswers: ['had known'],
-        explanation: 'Conditional Tipe 3 (penyesalan masa lalu) memakai pola: If + Past Perfect (had + Verb 3 = had known).'
+        explanation: 'Conditional Tipe 3 (penyesalan masa lalu) memakai Past Perfect: had + Verb 3 (had known).'
       },
       {
         id: 15,
         type: 'fill',
-        category: 'Small Talk Icebreaker',
-        question: 'Lengkapi pertanyaan menanyakan apakah kursi kosong: "Excuse me, is this seat ________?"',
-        acceptedAnswers: ['taken'],
-        explanation: '"Is this seat taken?" artinya "Apakah kursi ini sudah ada yang menempati?"'
+        category: 'Small Talk',
+        question: '"Excuse me, is this seat ________?" (apakah kursi ini sudah ada yang menempati?)',
+        acceptedAnswers: ['taken', 'occupied'],
+        explanation: '"Is this seat taken?" adalah frasa paling umum untuk menanyakan apakah kursi kosong.'
       }
     ];
 
-    const TRACKER_DAYS = [
+    const TRACKER_WEEKS = [
       {
-        day: 1,
-        mission: 'Baca Mindmap 1 (Passive Voice) & Mindmap 2 (16 Tenses), lalu buat 3 kalimat contoh sendiri.',
-        target: 'Dengarkan tombol audio di aplikasi, lalu ucapkan ketiga kalimatmu dengan suara lantang di depan cermin.'
+        week: 1,
+        title: 'Minggu 1: Fondasi Pola & Survival Travel',
+        subtitle: 'Airport & Grammar Dasar • Membiasakan lidah mengucapkan struktur tanpa menerjemahkan kata per kata.',
+        days: [
+          {
+            day: 1,
+            mission: 'Baca Mindmap 16 Tenses (fokus Simple & Continuous).',
+            target: 'Buat & ucapkan 3 kalimat tentang rutinitas pagi Anda dengan suara lantang.'
+          },
+          {
+            day: 2,
+            mission: 'Latih dialog Airport Check-in (perankan Staff & You).',
+            target: 'Rekam suara di Voice Notes HP saat meminta window seat dan dengarkan lagi.'
+          },
+          {
+            day: 3,
+            mission: 'Pelajari 3 frasa Natural Upgrade bab Bandara.',
+            target: 'Ucapkan masing-masing frasa 3 kali dengan intonasi santai dan sopan.'
+          },
+          {
+            day: 4,
+            mission: 'Baca Mindmap Passive Voice (Be + V3).',
+            target: 'Ubah 3 kalimat aktif menjadi pasif (contoh: "The package was sent").'
+          },
+          {
+            day: 5,
+            mission: 'Roleplay Immigration & Boarding Gate (tanpa melihat terjemahan).',
+            target: 'Jawab pertanyaan "What is the purpose of your visit?" dalam 2 versi berbeda.'
+          },
+          {
+            day: 6,
+            mission: 'Gabungkan kosakata Bandara + Passive Voice.',
+            target: 'Ucapkan 3 kalimat situasi bandara ("My flight was delayed...").'
+          },
+          {
+            day: 7,
+            mission: 'Weekly Review 1: Ulangi dialog Bandara dari awal hingga akhir.',
+            target: 'Cek kelancaran: tandai 1 bagian yang paling sering membuat ragu dan ulangi 2x.'
+          }
+        ]
       },
       {
-        day: 2,
-        mission: 'Latih dialog Airport Check-in & Immigration (Bab 2.1).',
-        target: 'Aktifkan Mode Roleplay untuk peran "You", lalu rekam suaramu di HP (Voice Notes) dan dengarkan intonasinya.'
+        week: 2,
+        title: 'Minggu 2: Akomodasi & Skala Kesopanan',
+        subtitle: 'Hotel & Modal Verbs • Menyampaikan permintaan khusus dan komplain secara halus layaknya native speaker.',
+        days: [
+          {
+            day: 8,
+            mission: 'Baca Mindmap Modal Verbs (skala Can → Could → Would you mind).',
+            target: 'Ucapkan 3 permintaan menggunakan Could dan Would you mind + V-ing.'
+          },
+          {
+            day: 9,
+            mission: 'Latih dialog Hotel Check-in di meja resepsionis.',
+            target: 'Praktikkan menyebutkan reservasi atas nama lengkap Anda ("under the name...").'
+          },
+          {
+            day: 10,
+            mission: 'Latih frasa permintaan khusus (Late check-out & Luggage storage).',
+            target: 'Ganti jam penerbangan dan jumlah malam sesuai rencana liburan impian Anda.'
+          },
+          {
+            day: 11,
+            mission: 'Pelajari Natural Upgrade bab Hotel (melaporkan kendala kamar).',
+            target: 'Latih mengucapkan keluhan AC/Wi-Fi dengan nada sopan ("doesn\'t seem to...").'
+          },
+          {
+            day: 12,
+            mission: 'Shadowing audio dialog Hotel pada kecepatan normal (1.0x).',
+            target: 'Tirukan jeda dan penekanan kata pembicara seakurat mungkin.'
+          },
+          {
+            day: 13,
+            mission: 'Simulasi Roleplay Hotel penuh (sembunyikan teks karakter You).',
+            target: 'Respons seluruh pertanyaan resepsionis secara spontan tanpa jeda lama.'
+          },
+          {
+            day: 14,
+            mission: 'Weekly Review 2: Rekam monolog 45 detik tentang pengalaman menginap.',
+            target: 'Dengarkan rekaman dan evaluasi pengucapan Modal Verbs Anda.'
+          }
+        ]
       },
       {
-        day: 3,
-        mission: 'Baca Mindmap 3 (Politeness Scale) & hafalkan 3 frasa Natural Upgrade pilihanmu.',
-        target: 'Gunakan minimal 1 frasa sopan ("Could I...", "Would you mind...") dalam chat atau komentar bahasa Inggris.'
+        week: 3,
+        title: 'Minggu 3: Interaksi Kasual & Pengandaian',
+        subtitle: 'Café & Conditionals • Percakapan cepat di tempat umum, memesan makanan, dan bernegosiasi.',
+        days: [
+          {
+            day: 15,
+            mission: 'Baca Mindmap Conditional Sentences (Tipe 0, 1, 2, 3).',
+            target: 'Buat 1 kalimat Tipe 1 (real future) dan 1 kalimat Tipe 2 (khayalan).'
+          },
+          {
+            day: 16,
+            mission: 'Latih dialog Café & Restaurant (memesan minuman & pastry).',
+            target: 'Praktikkan kustomisasi pesanan (less sweet, oat milk, for here / to go).'
+          },
+          {
+            day: 17,
+            mission: 'Latih frasa meminta rekomendasi & menanyakan bahan makanan.',
+            target: 'Ucapkan "What do you recommend?" dan "Does this contain nuts?" 3x.'
+          },
+          {
+            day: 18,
+            mission: 'Pelajari Natural Upgrade saat pembayaran (The bill & Split the bill).',
+            target: 'Latih meminta tagihan terpisah dengan sopan tanpa kata "pay separate".'
+          },
+          {
+            day: 19,
+            mission: 'Gabungkan Conditional Type 1 dalam situasi restoran/belanja.',
+            target: 'Ucapkan: "If we order the bundle, we\'ll save more."'
+          },
+          {
+            day: 20,
+            mission: 'Roleplay Café penuh (perankan pelanggan dengan 2 permintaan khusus).',
+            target: 'Selesaikan seluruh dialog dari memesan hingga membayar di bawah 1 menit.'
+          },
+          {
+            day: 21,
+            mission: 'Weekly Review 3: Pesan menu makan siang Anda hari ini dalam bahasa Inggris.',
+            target: 'Ucapkan pesanan lengkap di depan cermin seolah sedang berbicara dengan barista.'
+          }
+        ]
       },
       {
-        day: 4,
-        mission: 'Latih dialog Hotel Booking & Late Check-out (Bab 2.2).',
-        target: 'Ubah detail nama, jumlah malam, dan jam penerbangan sesuai rencana liburan impianmu.'
-      },
-      {
-        day: 5,
-        mission: 'Latih dialog Café & Restaurant Ordering (Bab 2.3).',
-        target: 'Praktikkan memesan minuman dan makanan favorit versimu sendiri (termasuk customize less sweet / split the bill).'
-      },
-      {
-        day: 6,
-        mission: 'Baca Mindmap 4 (Conditionals) & praktik formula F.O.R.M. untuk Small Talk (Bab 2.4).',
-        target: 'Jawab pertanyaan "What keeps you busy these days?" dalam bahasa Inggris selama 30 detik tanpa berhenti.'
-      },
-      {
-        day: 7,
-        mission: 'Kerjakan 15 Soal Mini Practice Quiz tanpa melihat catatan materi.',
-        target: 'Evaluasi bagian yang masih ragu, ulangi audio kalimatnya, dan rayakan progres 7 harimu!'
+        week: 4,
+        title: 'Minggu 4: Percakapan Spontan & Kelancaran Penuh',
+        subtitle: 'Small Talk & Mastery • Membuka obrolan dengan orang baru, menjaga alur, dan evaluasi akhir 30 hari.',
+        days: [
+          {
+            day: 22,
+            mission: 'Pelajari formula F.O.R.M. (Family, Occupation, Recreation, Motivation).',
+            target: 'Siapkan 1 pertanyaan pembuka untuk masing-masing huruf F-O-R-M.'
+          },
+          {
+            day: 23,
+            mission: 'Latih dialog Small Talk & Breaking the Ice.',
+            target: 'Praktikkan menyapa orang baru dan memuji sesuatu ("I love your...").'
+          },
+          {
+            day: 24,
+            mission: 'Latih menjawab pertanyaan "What keeps you busy these days?"',
+            target: 'Rekam jawaban perkenalan diri Anda selama 30 detik secara natural.'
+          },
+          {
+            day: 25,
+            mission: 'Pelajari Exit Phrases (cara sopan mengakhiri percakapan).',
+            target: 'Ucapkan 2 kalimat pamit tanpa terdengar terburu-buru atau canggung.'
+          },
+          {
+            day: 26,
+            mission: 'Speed Drill 4 Visual Mindmap (2 menit per mindmap).',
+            target: 'Sebutkan 1 contoh kalimat spontan untuk setiap cabang utama tanpa melihat teks.'
+          },
+          {
+            day: 27,
+            mission: 'Marathon Roleplay: Gabungkan skenario Airport → Hotel.',
+            target: 'Lakukan transisi percakapan dari tiba di bandara hingga check-in hotel.'
+          },
+          {
+            day: 28,
+            mission: 'Marathon Roleplay: Gabungkan skenario Café → Small Talk.',
+            target: 'Lakukan transisi dari memesan kopi hingga mengobrol dengan pengunjung lain.'
+          },
+          {
+            day: 29,
+            mission: 'Kerjakan ulang 15 Soal Mini Practice tanpa melihat kunci jawaban.',
+            target: 'Target skor minimal 13/15; pelajari ulang soal yang masih keliru.'
+          },
+          {
+            day: 30,
+            mission: 'Final Challenge: Rekam video/audio self-reflection 1 menit penuh.',
+            target: 'Ceritakan hal paling bermanfaat yang Anda pelajari selama 30 hari terakhir!'
+          }
+        ]
       }
     ];
 
@@ -1295,7 +1888,7 @@
        2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
        ============================================================================ */
 
-    const STORAGE_KEY = 'tipenglish_antikaku_app_v1';
+    const STORAGE_KEY = 'tipenglish_antikaku_app_v2';
 
     let appState = {
       activeTab: 'home',
@@ -1312,11 +1905,15 @@
       showTranslations: true,
       roleplayMode: false,
       speechRate: 1.0,
+      voiceAccent: 'en-US',
       quizAnswers: {},
       quizSubmitted: false,
       quizScore: null,
-      trackerDays: {}, // { 1: { done: true, note: '...' } }
-      trackerReward: ''
+      trackerDays: {}, // { 1: { done: true, note: '...' }, ... 30 }
+      trackerReward: '',
+      trackerStartDate: '',
+      trackerEndDate: '',
+      trackerWeekFilter: 'all' // 'all' | 1 | 2 | 3 | 4
     };
 
     function loadState() {
@@ -1349,12 +1946,54 @@
     }
 
     /* ============================================================================
-       3. TEXT-TO-SPEECH (WEB SPEECH API)
+       3. TEXT-TO-SPEECH (WEB SPEECH API - NATURAL VOICE ENGINE)
        ============================================================================ */
 
     let isPlayingFullDialogue = false;
 
-    function speakText(text, btnElement = null) {
+    function getRankedEnglishVoices(preferredLang = 'en-US') {
+      const allVoices = window.speechSynthesis.getVoices();
+      const enVoices = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      if (!enVoices.length) return [];
+
+      const scoreVoice = (v) => {
+        const name = (v.name || '').toLowerCase();
+        const lang = (v.lang || '').toLowerCase();
+        let score = 0;
+
+        if (lang.includes(preferredLang.toLowerCase())) score += 40;
+        if (name.includes('natural')) score += 100;
+        if (name.includes('online')) score += 60;
+        if (name.includes('neural')) score += 60;
+        if (name.includes('google')) score += 50;
+        if (name.includes('siri') || name.includes('enhanced') || name.includes('premium')) score += 55;
+
+        const naturalNames = ['aria', 'jenny', 'guy', 'sonia', 'ryan', 'libby', 'samantha', 'daniel', 'karen', 'ava', 'allison', 'serena'];
+        if (naturalNames.some(n => name.includes(n))) score += 35;
+
+        if (name.includes('espeak') || name.includes('compact')) score -= 80;
+
+        return score;
+      };
+
+      return [...enVoices].sort((a, b) => scoreVoice(b) - scoreVoice(a));
+    }
+
+    function splitNaturalPhrases(text) {
+      const cleaned = text.replace(/\.\.\./g, ', ');
+      const parts = cleaned.match(/[^.!?;—]+[.!?;—]*/g);
+      return parts ? parts.map(p => p.trim()).filter(Boolean) : [text];
+    }
+
+    function changeVoiceAccent(accent) {
+      appState.voiceAccent = accent;
+      saveState();
+      const ranked = getRankedEnglishVoices(accent);
+      const voiceName = ranked[0] ? ranked[0].name.replace(/Microsoft |Google |Online \(Natural\) - /g, '') : accent;
+      showToast(`Aksen audio diubah ke ${accent === 'en-GB' ? 'UK English' : 'US English'} (${voiceName})`);
+    }
+
+    function speakText(text, btnElement = null, role = 'you') {
       if (!('speechSynthesis' in window)) {
         showToast('Browser Anda belum mendukung fitur suara Text-to-Speech.');
         return;
@@ -1365,25 +2004,49 @@
 
       document.querySelectorAll('.speaking-active').forEach(el => el.classList.remove('speaking-active'));
 
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'en-US';
-      utterance.rate = appState.speechRate;
+      const rankedVoices = getRankedEnglishVoices(appState.voiceAccent || 'en-US');
+      const selectedVoice = role === 'other' && rankedVoices.length > 1 ? rankedVoices[1] : rankedVoices[0];
 
-      // Pilih suara bahasa Inggris natural jika tersedia
-      const voices = window.speechSynthesis.getVoices();
-      const preferredVoice = voices.find(v => v.lang.includes('en-US') && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha')))
-        || voices.find(v => v.lang.startsWith('en'));
-      if (preferredVoice) {
-        utterance.voice = preferredVoice;
-      }
+      const phrases = splitNaturalPhrases(text);
+      let phraseIdx = 0;
 
       if (btnElement) {
         btnElement.classList.add('speaking-active');
-        utterance.onend = () => btnElement.classList.remove('speaking-active');
-        utterance.onerror = () => btnElement.classList.remove('speaking-active');
       }
 
-      window.speechSynthesis.speak(utterance);
+      function speakNextPhrase() {
+        if (phraseIdx >= phrases.length) {
+          if (btnElement) btnElement.classList.remove('speaking-active');
+          return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(phrases[phraseIdx]);
+        utterance.lang = appState.voiceAccent || 'en-US';
+        utterance.rate = appState.speechRate === 1.0 ? 0.96 : 0.78;
+        utterance.pitch = 1.0;
+
+        if (selectedVoice) {
+          utterance.voice = selectedVoice;
+          utterance.lang = selectedVoice.lang;
+        }
+
+        utterance.onend = () => {
+          phraseIdx++;
+          if (phraseIdx < phrases.length) {
+            setTimeout(speakNextPhrase, 140);
+          } else if (btnElement) {
+            btnElement.classList.remove('speaking-active');
+          }
+        };
+
+        utterance.onerror = () => {
+          if (btnElement) btnElement.classList.remove('speaking-active');
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      speakNextPhrase();
     }
 
     function playFullDialogue(convId) {
@@ -1406,8 +2069,9 @@
       isPlayingFullDialogue = true;
       renderConversationCanvas();
 
-      const voices = window.speechSynthesis.getVoices();
-      const enVoices = voices.filter(v => v.lang.startsWith('en'));
+      const rankedVoices = getRankedEnglishVoices(appState.voiceAccent || 'en-US');
+      const voiceYou = rankedVoices[0] || null;
+      const voiceOther = rankedVoices.length > 1 ? rankedVoices[1] : voiceYou;
 
       let index = 0;
       function speakNextLine() {
@@ -1418,17 +2082,8 @@
         }
 
         const line = conv.dialogue[index];
-        const utterance = new SpeechSynthesisUtterance(line.en);
-        utterance.lang = 'en-US';
-        utterance.rate = appState.speechRate;
+        const chosenVoice = line.role === 'you' ? voiceYou : voiceOther;
 
-        // Bedakan pitch/voice antara karakter You dan lawan bicara
-        if (enVoices.length > 1) {
-          utterance.voice = line.role === 'you' ? enVoices[0] : enVoices[1];
-        }
-        utterance.pitch = line.role === 'you' ? 1.0 : 1.12;
-
-        // Highlight baris yang sedang dibaca
         document.querySelectorAll('.dialogue-line-card').forEach((card, i) => {
           if (i === index) {
             card.classList.add('ring-2', 'ring-[#F59E0B]');
@@ -1437,16 +2092,48 @@
           }
         });
 
-        utterance.onend = () => {
-          index++;
-          setTimeout(speakNextLine, 350);
-        };
-        utterance.onerror = () => {
-          isPlayingFullDialogue = false;
-          renderConversationCanvas();
-        };
+        const phrases = splitNaturalPhrases(line.en);
+        let pIdx = 0;
 
-        window.speechSynthesis.speak(utterance);
+        function speakLinePhrase() {
+          if (!isPlayingFullDialogue) return;
+          if (pIdx >= phrases.length) {
+            index++;
+            setTimeout(speakNextLine, 420);
+            return;
+          }
+
+          const utterance = new SpeechSynthesisUtterance(phrases[pIdx]);
+          utterance.lang = appState.voiceAccent || 'en-US';
+          utterance.rate = appState.speechRate === 1.0 ? 0.96 : 0.78;
+          utterance.pitch = 1.0;
+
+          if (chosenVoice) {
+            utterance.voice = chosenVoice;
+            utterance.lang = chosenVoice.lang;
+          } else {
+            utterance.pitch = line.role === 'you' ? 0.98 : 1.06;
+          }
+
+          utterance.onend = () => {
+            pIdx++;
+            if (pIdx < phrases.length) {
+              setTimeout(speakLinePhrase, 130);
+            } else {
+              index++;
+              setTimeout(speakNextLine, 420);
+            }
+          };
+
+          utterance.onerror = () => {
+            isPlayingFullDialogue = false;
+            renderConversationCanvas();
+          };
+
+          window.speechSynthesis.speak(utterance);
+        }
+
+        speakLinePhrase();
       }
 
       speakNextLine();
@@ -1478,7 +2165,6 @@
         activeSec.classList.remove('hidden');
       }
 
-      // Update desktop nav active state
       document.querySelectorAll('.nav-btn').forEach(btn => {
         if (btn.dataset.tab === tabId) {
           btn.className = 'nav-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#F59E0B] text-[#0F172A] shadow transition cursor-pointer';
@@ -1487,7 +2173,6 @@
         }
       });
 
-      // Update mobile nav active state
       document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
         if (btn.dataset.tab === tabId) {
           btn.className = 'mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[10px] font-extrabold text-[#F59E0B] bg-slate-800 transition';
@@ -1506,7 +2191,6 @@
     }
 
     function printSummary() {
-      // Buka semua cabang mindmap agar lengkap saat dicetak
       expandAllBranches(true);
       window.print();
     }
@@ -1536,8 +2220,7 @@
       const quizDone = appState.quizSubmitted ? 1 : 0;
       const daysDone = Object.values(appState.trackerDays).filter(d => d && d.done).length;
 
-      // Total bobot item: 4 mindmaps + 4 convs + 1 quiz + 7 tracker days = 16 poin
-      const totalItems = 16;
+      const totalItems = 39;
       const completedItems = mmDone + convDone + quizDone + daysDone;
       const percent = Math.round((completedItems / totalItems) * 100);
 
@@ -1549,7 +2232,7 @@
       document.getElementById('statQuiz').textContent = appState.quizSubmitted && appState.quizScore !== null
         ? `${appState.quizScore} / 15 Benar (${Math.round((appState.quizScore / 15) * 100)}%)`
         : 'Belum Dikerjakan';
-      document.getElementById('statTracker').textContent = `${daysDone} / 7 Hari`;
+      document.getElementById('statTracker').textContent = `${daysDone} / 30 Hari`;
     }
 
     /* ============================================================================
@@ -1660,6 +2343,22 @@
                         🔊
                       </button>
                     </div>
+                    ${item.forms ? `
+                      <div class="space-y-1.5 pt-1 text-[11px]">
+                        <div class="flex items-center justify-between gap-2 bg-emerald-50/80 border border-emerald-200 rounded-lg px-2.5 py-1.5">
+                          <span><strong class="text-emerald-800 font-extrabold">(+) Positif:</strong> <span class="text-slate-800 font-medium">${item.forms.pos}</span></span>
+                          <button onclick="speakText('${escapeAttr(item.forms.pos)}', this)" title="Dengar Kalimat Positif" class="shrink-0 text-emerald-800 hover:bg-emerald-200/70 px-1.5 py-0.5 rounded transition cursor-pointer">🔊</button>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 bg-rose-50/80 border border-rose-200 rounded-lg px-2.5 py-1.5">
+                          <span><strong class="text-rose-800 font-extrabold">(−) Negatif:</strong> <span class="text-slate-800 font-medium">${item.forms.neg}</span></span>
+                          <button onclick="speakText('${escapeAttr(item.forms.neg)}', this)" title="Dengar Kalimat Negatif" class="shrink-0 text-rose-800 hover:bg-rose-200/70 px-1.5 py-0.5 rounded transition cursor-pointer">🔊</button>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 bg-sky-50/80 border border-sky-200 rounded-lg px-2.5 py-1.5">
+                          <span><strong class="text-sky-800 font-extrabold">(?) Tanya:</strong> <span class="text-slate-800 font-medium">${item.forms.int}</span></span>
+                          <button onclick="speakText('${escapeAttr(item.forms.int)}', this)" title="Dengar Kalimat Tanya" class="shrink-0 text-sky-800 hover:bg-sky-200/70 px-1.5 py-0.5 rounded transition cursor-pointer">🔊</button>
+                        </div>
+                      </div>
+                    ` : ''}
                   </div>
                 `).join('')}
               </div>
@@ -1850,7 +2549,7 @@
                       ` : ''}
                     </div>
 
-                    <button onclick="speakText('${escapeAttr(line.en)}', this)" title="Putar Kalimat Ini" class="shrink-0 bg-white hover:bg-amber-100 text-[#0F172A] border border-slate-300 text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer no-clean-read">
+                    <button onclick="speakText('${escapeAttr(line.en)}', this, '${line.role}')" title="Putar Kalimat Ini" class="shrink-0 bg-white hover:bg-amber-100 text-[#0F172A] border border-slate-300 text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer no-clean-read">
                       🔊
                     </button>
                   </div>
@@ -1879,7 +2578,7 @@
                       <td class="p-3 font-extrabold text-[#0F172A]">"${u.natural}"</td>
                       <td class="p-3 text-slate-600">${u.context}</td>
                       <td class="p-3 text-center no-clean-read">
-                        <button onclick="speakText('${escapeAttr(u.natural)}', this)" class="bg-amber-100 hover:bg-[#F59E0B] text-[#0F172A] font-bold px-2.5 py-1 rounded-lg transition cursor-pointer">
+                        <button onclick="speakText('${escapeAttr(u.natural)}', this, 'you')" title="Putar Frasa Natural" class="bg-amber-100 hover:bg-[#F59E0B] text-[#0F172A] font-bold px-2.5 py-1 rounded-lg transition cursor-pointer">
                           🔊
                         </button>
                       </td>
@@ -2082,7 +2781,7 @@
     }
 
     /* ============================================================================
-       9. RENDER: TAB 4 - 7-DAY SPEAKING HABIT TRACKER
+       9. RENDER: TAB 4 - 30-DAY SPEAKING HABIT TRACKER
        ============================================================================ */
 
     function toggleTrackerDay(dayNum) {
@@ -2093,7 +2792,13 @@
       saveState();
       renderTracker();
       if (appState.trackerDays[dayNum].done) {
-        showToast(`Day ${dayNum} selesai! Pertahankan konsistensimu 🔥`);
+        if (dayNum === 30) {
+          showToast('SELAMAT! Kamu menuntaskan tantangan 30 Hari Speaking Habit! 🏆🎉');
+        } else if (dayNum % 7 === 0) {
+          showToast(`Minggu ke-${dayNum / 7} tuntas! Pertahankan konsistensimu 🔥`);
+        } else {
+          showToast(`Day ${dayNum} selesai! Keren, lanjut besok 10 menit lagi 🔥`);
+        }
       }
     }
 
@@ -2105,59 +2810,175 @@
       saveState();
     }
 
-    function saveTrackerReward(val) {
-      appState.trackerReward = val;
+    function saveTrackerMeta(field, val) {
+      if (field === 'reward') {
+        appState.trackerReward = val;
+      } else if (field === 'startDate') {
+        appState.trackerStartDate = val;
+        if (val && !appState.trackerEndDate) {
+          const start = new Date(val);
+          if (!isNaN(start.getTime())) {
+            start.setDate(start.getDate() + 29);
+            const isoEnd = start.toISOString().split('T')[0];
+            appState.trackerEndDate = isoEnd;
+            const endInput = document.getElementById('trackerEndDate');
+            if (endInput) endInput.value = isoEnd;
+          }
+        }
+      } else if (field === 'endDate') {
+        appState.trackerEndDate = val;
+      }
       saveState();
+    }
+
+    function setTrackerWeekFilter(filterVal) {
+      appState.trackerWeekFilter = filterVal;
+      saveState();
+      renderTracker();
+    }
+
+    function resetTrackerProgress() {
+      appState.trackerDays = {};
+      saveState();
+      renderTracker();
+      showToast('Seluruh ceklis 30-Day Tracker telah direset.');
     }
 
     function renderTracker() {
       const container = document.getElementById('trackerList');
+      const summaryContainer = document.getElementById('trackerWeekSummary');
+      const filterBtnsContainer = document.getElementById('trackerWeekFilterBtns');
+
       const rewardInput = document.getElementById('trackerRewardInput');
+      const startInput = document.getElementById('trackerStartDate');
+      const endInput = document.getElementById('trackerEndDate');
       if (rewardInput) rewardInput.value = appState.trackerReward || '';
+      if (startInput) startInput.value = appState.trackerStartDate || '';
+      if (endInput) endInput.value = appState.trackerEndDate || '';
 
       const doneCount = Object.values(appState.trackerDays).filter(d => d && d.done).length;
-      document.getElementById('trackerBadgeCount').textContent = `${doneCount} / 7 Hari Selesai`;
+      document.getElementById('trackerBadgeCount').textContent = `${doneCount} / 30 Hari Selesai`;
 
-      container.innerHTML = TRACKER_DAYS.map(item => {
-        const state = appState.trackerDays[item.day] || { done: false, note: '' };
+      summaryContainer.innerHTML = TRACKER_WEEKS.map(w => {
+        const totalW = w.days.length;
+        const doneW = w.days.filter(d => appState.trackerDays[d.day] && appState.trackerDays[d.day].done).length;
+        const pctW = Math.round((doneW / totalW) * 100);
+        const isSelected = appState.trackerWeekFilter === w.week;
         return `
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 transition shadow-xs ${
-            state.done ? 'border-emerald-500 bg-emerald-50/20' : 'border-slate-200'
+          <button onclick="setTrackerWeekFilter(${isSelected ? "'all'" : w.week})" class="text-left p-3.5 rounded-2xl border-2 transition cursor-pointer ${
+            isSelected
+              ? 'bg-[#0F172A] text-white border-[#F59E0B] shadow-md'
+              : 'bg-white text-[#0F172A] border-slate-200 hover:border-amber-400'
           }">
-            <div class="flex items-start gap-3.5">
-              <button onclick="toggleTrackerDay(${item.day})" class="mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center font-extrabold text-sm shrink-0 transition cursor-pointer ${
-                state.done
-                  ? 'bg-emerald-600 border-emerald-600 text-white'
-                  : 'bg-[#F8FAFC] border-slate-400 text-transparent hover:border-[#F59E0B]'
-              }">
-                ✓
-              </button>
+            <div class="flex items-center justify-between text-[11px] font-extrabold mb-1">
+              <span class="${isSelected ? 'text-[#F59E0B]' : 'text-amber-700'}">WEEK ${w.week} (Day ${w.days[0].day}–${w.days[totalW - 1].day})</span>
+              <span>${doneW}/${totalW}</span>
+            </div>
+            <div class="font-bold text-xs truncate mb-2">${w.title.replace(/^Minggu \d+:\s*/, '')}</div>
+            <div class="w-full h-2 ${isSelected ? 'bg-slate-700' : 'bg-slate-100'} rounded-full overflow-hidden">
+              <div class="h-full bg-[#F59E0B] transition-all duration-300" style="width: ${pctW}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
 
-              <div class="flex-1 space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="bg-[#0F172A] text-[#F59E0B] font-extrabold text-xs px-2.5 py-0.5 rounded-lg">DAY ${item.day} • 10 MENIT</span>
-                  <span class="text-xs font-bold ${state.done ? 'text-emerald-700' : 'text-slate-400'}">
-                    ${state.done ? 'Selesai ✓' : 'Belum Selesai'}
-                  </span>
-                </div>
+      const filters = [
+        { val: 'all', label: 'Semua (30 Hari)' },
+        { val: 1, label: 'Minggu 1 (Day 1–7)' },
+        { val: 2, label: 'Minggu 2 (Day 8–14)' },
+        { val: 3, label: 'Minggu 3 (Day 15–21)' },
+        { val: 4, label: 'Minggu 4 (Day 22–30)' }
+      ];
 
-                <div class="text-xs sm:text-sm font-extrabold text-[#0F172A]">
-                  Misi: <span class="font-semibold text-slate-800">${item.mission}</span>
-                </div>
-                <div class="text-xs text-slate-600">
-                  🎯 <strong>Target Praktik:</strong> ${item.target}
-                </div>
+      filterBtnsContainer.innerHTML = filters.map(f => {
+        const active = appState.trackerWeekFilter === f.val;
+        const arg = typeof f.val === 'string' ? `'${f.val}'` : f.val;
+        return `
+          <button onclick="setTrackerWeekFilter(${arg})" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+            active
+              ? 'bg-[#0F172A] text-[#F59E0B] shadow-xs'
+              : 'bg-[#F8FAFC] text-slate-600 hover:bg-amber-50 hover:text-[#0F172A]'
+          }">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
 
-                <div class="pt-1">
-                  <input
-                    type="text"
-                    value="${escapeAttr(state.note || '')}"
-                    oninput="saveTrackerNote(${item.day}, this.value)"
-                    placeholder="📝 Catatan refleksi / frasa favorit hari ke-${item.day}..."
-                    class="w-full bg-[#F8FAFC] border border-slate-200 focus:border-[#0F172A] rounded-xl px-3 py-2 text-xs text-slate-700 focus:outline-none"
-                  />
-                </div>
+      const visibleWeeks = appState.trackerWeekFilter === 'all'
+        ? TRACKER_WEEKS
+        : TRACKER_WEEKS.filter(w => w.week === appState.trackerWeekFilter);
+
+      container.innerHTML = visibleWeeks.map(weekObj => {
+        const totalW = weekObj.days.length;
+        const doneW = weekObj.days.filter(d => appState.trackerDays[d.day] && appState.trackerDays[d.day].done).length;
+
+        return `
+          <div class="space-y-3">
+            <!-- Header Minggu -->
+            <div class="bg-[#0F172A] text-white rounded-2xl p-4 border-l-4 border-[#F59E0B] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-[#F59E0B]">${weekObj.title}</h3>
+                <p class="text-xs text-slate-300 mt-0.5">${weekObj.subtitle}</p>
               </div>
+              <span class="bg-slate-800 border border-slate-600 text-xs font-extrabold px-3 py-1 rounded-full text-amber-300">
+                ${doneW} / ${totalW} Hari Tuntas
+              </span>
+            </div>
+
+            <!-- Daftar Hari dalam Minggu Ini -->
+            <div class="space-y-2.5">
+              ${weekObj.days.map(item => {
+                const state = appState.trackerDays[item.day] || { done: false, note: '' };
+                const isMilestone = item.day % 7 === 0 || item.day === 30;
+                return `
+                  <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 transition shadow-xs ${
+                    state.done
+                      ? 'border-emerald-500 bg-emerald-50/20'
+                      : isMilestone
+                        ? 'border-amber-300 bg-amber-50/20'
+                        : 'border-slate-200'
+                  }">
+                    <div class="flex items-start gap-3.5">
+                      <button onclick="toggleTrackerDay(${item.day})" class="mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center font-extrabold text-sm shrink-0 transition cursor-pointer ${
+                        state.done
+                          ? 'bg-emerald-600 border-emerald-600 text-white'
+                          : 'bg-[#F8FAFC] border-slate-400 text-transparent hover:border-[#F59E0B]'
+                      }">
+                        ✓
+                      </button>
+
+                      <div class="flex-1 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <div class="flex items-center gap-2">
+                            <span class="bg-[#0F172A] text-[#F59E0B] font-extrabold text-xs px-2.5 py-0.5 rounded-lg">DAY ${item.day} • 10 MENIT</span>
+                            ${isMilestone ? `<span class="bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-[10px] px-2 py-0.5 rounded-full">${item.day === 30 ? '🏆 FINAL CHALLENGE' : '⭐ WEEKLY REVIEW'}</span>` : ''}
+                          </div>
+                          <span class="text-xs font-bold ${state.done ? 'text-emerald-700' : 'text-slate-400'}">
+                            ${state.done ? 'Selesai ✓' : 'Belum Selesai'}
+                          </span>
+                        </div>
+
+                        <div class="text-xs sm:text-sm font-extrabold text-[#0F172A]">
+                          Misi: <span class="font-semibold text-slate-800">${item.mission}</span>
+                        </div>
+                        <div class="text-xs text-slate-600">
+                          🎯 <strong>Target Praktik:</strong> ${item.target}
+                        </div>
+
+                        <div class="pt-1">
+                          <input
+                            type="text"
+                            value="${escapeAttr(state.note || '')}"
+                            oninput="saveTrackerNote(${item.day}, this.value)"
+                            placeholder="📝 Catatan refleksi / frasa favorit hari ke-${item.day}..."
+                            class="w-full bg-[#F8FAFC] border border-slate-200 focus:border-[#0F172A] rounded-xl px-3 py-2 text-xs text-slate-700 focus:outline-none"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -2169,6 +2990,12 @@
        ============================================================================ */
 
     window.addEventListener('DOMContentLoaded', () => {
+      // Cek status lisensi terlebih dahulu
+      const validLicense = checkStoredLicense();
+      if (validLicense) {
+        unlockApplicationUI(validLicense);
+      }
+
       loadState();
 
       // Preload voices for Web Speech API
@@ -2176,7 +3003,7 @@
         window.speechSynthesis.getVoices();
         window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
       }
-
+      document.getElementById('voiceAccentSelect').value = appState.voiceAccent || 'en-US';
       document.getElementById('speedToggleBtn').textContent = `🔊 ${appState.speechRate.toFixed(1)}x`;
       document.getElementById('toggleTransBtn').textContent = `🇮🇩 Terjemahan: ${appState.showTranslations ? 'ON' : 'OFF'}`;
       document.getElementById('toggleRoleplayBtn').textContent = `🎭 Mode Roleplay: ${appState.roleplayMode ? 'ON' : 'OFF'}`;
